@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="vi" data-bs-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absolute Cinema — Xem phim (watch.html)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #161922;
+      --card: #1d212d;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8f9fa;
+      --muted: #adb5bd;
+      --accent: #e50914;
+      --accent-hover: #c40812;
+    }
+    body.light-mode {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: rgba(0, 0, 0, 0.12);
+      --text: #181a1f;
+      --muted: #5a6270;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; }
+    .font-mono-num { font-family: 'Red Hat Mono', monospace; font-variant-numeric: tabular-nums; }
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; vertical-align: middle; overflow: hidden; }
+    .ac-navbar, .ac-footer { background-color: var(--surface); border-color: var(--border); }
+    .ac-brand-badge { background-color: var(--accent); color: #ffffff; font-weight: 800; padding: 0.3rem 0.65rem; border-radius: 0.4rem; }
+    .ac-panel { background-color: var(--card); border: 1px solid var(--border); border-radius: 0.75rem; }
+    .ac-btn-primary { background-color: var(--accent); border-color: var(--accent); color: #ffffff; font-weight: 600; }
+    .ac-btn-primary:hover { background-color: var(--accent-hover); border-color: var(--accent-hover); color: #ffffff; }
+    .ac-ep-btn { border: 1px solid var(--border); background-color: var(--surface); color: var(--text); font-weight: 600; }
+    .ac-ep-btn.active { background-color: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .ac-player-box { position: relative; aspect-ratio: 16 / 9; border-radius: 0.75rem; overflow: hidden; background-color: #090b0f; border: 1px solid var(--border); }
+    .ac-seek-bar { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .ac-subtitle-pill { background-color: rgba(0, 0, 0, 0.78); color: #ffffff; padding: 0.35rem 0.9rem; border-radius: 0.4rem; font-size: 0.95rem; max-width: 90%; text-align: center; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="min-vh-100 d-flex flex-column">
+
+    <header class="sticky-top ac-navbar border-bottom">
+      <nav class="navbar navbar-expand-lg py-2">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="./index.html">
+            <span class="ac-brand-badge">ABSOLUTE</span>
+            <span class="fw-bold">CINEMA</span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse gap-3" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item"><a class="nav-link" href="./index.html">Trang chủ</a></li>
+              <li class="nav-item"><a class="nav-link" href="./search.html">Tìm kiếm</a></li>
+              <li class="nav-item"><a class="nav-link" href="./watchlist.html">Watchlist</a></li>
+              <li class="nav-item"><a class="nav-link" href="./profile.html">Hồ sơ</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+              <button id="theme-toggle-btn" type="button" class="btn btn-sm d-inline-flex align-items-center gap-1" style="color: var(--text); border: 1px solid var(--border);">
+                <span id="theme-icon" class="material-symbols-outlined" style="font-size: 18px;">light_mode</span>
+                <span id="theme-label">Sáng</span>
+              </button>
+              <a href="./login.html" class="btn ac-btn-primary btn-sm">Đăng nhập</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-grow-1 py-4">
+      <div class="container d-flex flex-column gap-4">
+
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0 small">
+            <li class="breadcrumb-item"><a href="./index.html" class="text-decoration-none">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a id="crumb-info-link" href="./info.html?id=squid-game-2" class="text-decoration-none">Squid Game: Mùa 2</a></li>
+            <li class="breadcrumb-item active" aria-current="page" id="player-ep-crumb">Tập 1</li>
+          </ol>
+        </nav>
+
+        <!-- Trình phát phim tương tác đầy đủ -->
+        <section aria-label="Trình phát phim" id="player-container">
+          <div class="ac-player-box d-flex flex-column justify-content-between">
+            <img id="player-backdrop" src="https://lh3.googleusercontent.com/aida/ALJJyrAFd3LKzxfjW9YgnoFrd8Pk3Mo4r7UVwE4wLgZbz9-50YpKKRckCgS8WS0HwNA3jzrvG6ld8eiqi9OngYIfZoKXvhW29doUC661w_ezMFePQsik0weKw7Fx_lg1_MLDxsgB1hKk-2pE6evomeOss_Ly42eB6dzpib7OfYdvgk6Ih9ZNADHrwP2ef0B-XisqsQq0Q5lI5xlOWRz3rLr6PjSl-ojYsVwdRcELOddooQQM4PA47gjm9fLDtua5" alt="Khung phát phim" class="position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover; opacity: 0.65; transition: transform 0.6s ease;">
+
+            <!-- Thanh trên: Tên tập + Phụ đề + Tốc độ + Toàn màn hình -->
+            <div class="position-relative z-1 p-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <span class="badge text-bg-danger" id="player-ep-badge">Tập 1 · Khởi đầu</span>
+              <div class="d-flex flex-wrap gap-2">
+                <button id="sub-toggle-btn" type="button" class="btn btn-dark btn-sm border border-secondary">Phụ đề Việt</button>
+                <button id="speed-toggle-btn" type="button" class="btn btn-dark btn-sm border border-secondary font-mono-num">1.0x</button>
+                <button id="fullscreen-btn" type="button" aria-label="Toàn màn hình" class="btn btn-dark btn-sm border border-secondary d-inline-flex align-items-center">
+                  <span class="material-symbols-outlined" style="font-size: 16px;">fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Nút Play / Tua giữa màn hình -->
+            <div class="position-relative z-1 d-flex justify-content-center align-items-center gap-3 my-auto">
+              <button id="rewind-btn" type="button" aria-label="Tua lùi 10 giây" class="btn btn-dark btn-sm rounded-circle border border-secondary d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                <span class="material-symbols-outlined" style="font-size: 22px;">replay_10</span>
+              </button>
+              <button id="play-toggle-btn" type="button" aria-label="Phát hoặc tạm dừng" class="btn rounded-circle d-flex align-items-center justify-content-center" style="width: 72px; height: 72px; background-color: rgba(229,9,20,0.92); color: #ffffff;">
+                <span id="play-toggle-icon" class="material-symbols-outlined" style="font-size: 38px; font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+              </button>
+              <button id="forward-btn" type="button" aria-label="Tua tới 10 giây" class="btn btn-dark btn-sm rounded-circle border border-secondary d-flex align-items-center justify-content-center" style="width: 44px; height: 44px;">
+                <span class="material-symbols-outlined" style="font-size: 22px;">forward_10</span>
+              </button>
+            </div>
+
+            <!-- Phụ đề hiển thị trực tiếp + Thanh tua thời gian -->
+            <div class="position-relative z-1 p-3 d-flex flex-column gap-2" style="background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, transparent 100%);">
+              <div class="d-flex justify-content-center">
+                <div id="live-subtitle" class="ac-subtitle-pill">Nhấn nút Phát để bắt đầu xem phim...</div>
+              </div>
+              <input id="video-seek-bar" type="range" min="0" max="180" value="0" class="ac-seek-bar" aria-label="Thanh thời gian">
+              <div class="d-flex justify-content-between align-items-center text-white small font-mono-num">
+                <span id="video-time-label">00:00 / 03:00</span>
+                <span id="video-status-text">Sẵn sàng phát · 4K UHD</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Chọn tập phim / Phần phim -->
+        <section class="ac-panel p-4" aria-label="Danh sách tập phim">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h1 id="watch-movie-title" class="h5 fw-bold mb-0">Squid Game: Mùa 2 — Chọn Tập</h1>
+            <span class="small font-mono-num" style="color: var(--muted);" id="watch-movie-meta">2024 · 4K UHD</span>
+          </div>
+          <div class="d-flex flex-wrap gap-2" id="episode-list">
+            <button type="button" data-ep="1" data-title="Tập 1 · Khởi đầu" class="btn btn-sm px-3 ac-ep-btn active">Tập 1</button>
+            <button type="button" data-ep="2" data-title="Tập 2 · Cao trào" class="btn btn-sm px-3 ac-ep-btn">Tập 2</button>
+            <button type="button" data-ep="3" data-title="Tập 3 · Bí mật" class="btn btn-sm px-3 ac-ep-btn">Tập 3</button>
+            <button type="button" data-ep="4" data-title="Tập 4 · Đối đầu" class="btn btn-sm px-3 ac-ep-btn">Tập 4</button>
+            <button type="button" data-ep="5" data-title="Tập 5 · Bước ngoặt" class="btn btn-sm px-3 ac-ep-btn">Tập 5</button>
+          </div>
+        </section>
+
+        <!-- Bình luận & Gợi ý phim tương tự -->
+        <div class="row g-4">
+          <div class="col-12 col-lg-7">
+            <section class="ac-panel p-4 h-100" aria-label="Bình luận tập phim">
+              <h2 class="h5 fw-bold mb-3">Bình luận khi xem (<span id="watch-comment-count" class="font-mono-num">0</span>)</h2>
+              <form id="watch-comment-form" class="mb-3">
+                <div class="input-group">
+                  <input id="watch-comment-input" type="text" class="form-control" placeholder="Viết bình luận về tập này..." required>
+                  <button type="submit" class="btn ac-btn-primary">Gửi</button>
+                </div>
+              </form>
+              <div id="watch-comments-list" class="d-flex flex-column gap-2"></div>
+            </section>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <section class="ac-panel p-4 h-100" aria-label="Gợi ý phim tương tự">
+              <h2 class="h5 fw-bold mb-3">Gợi ý phim tương tự</h2>
+              <div class="d-flex flex-column gap-3">
+                <a href="./watch.html?id=arcane-2" class="text-decoration-none d-flex align-items-center gap-3 p-2 rounded border" style="color: var(--text); border-color: var(--border);">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA4n8ZRor1lpJfuyUKA5mWT6jhAC4-eh_MqyPUZaIlgyfHi_riqAfFms4d3JvsP9jDeB8nTVzokVlrXvffYkc4mplc4BZq9wRlUP_iT9U0hFVC_KF3XDQnpxVCIxcTZ_XIkQCCeJkiD7ExZ0KV0heydGyQskTwGm_IBswOR4tXs9Z6IZVFIda6oa6D_dZNjEtpw0PqRrIyTFbluLfYDb_jHpQosG3EehCRTzLvDKkmWpLYEbRMu51wftWQ" alt="Arcane 2" class="rounded" style="width: 52px; height: 74px; object-fit: cover;">
+                  <div>
+                    <div class="fw-bold small">Arcane: Mùa 2</div>
+                    <div class="small" style="color: var(--muted);">Hoạt hình · ★ 9.0</div>
+                  </div>
+                </a>
+                <a href="./watch.html?id=dune-2" class="text-decoration-none d-flex align-items-center gap-3 p-2 rounded border" style="color: var(--text); border-color: var(--border);">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCiuToZbjSkEjaenvwPnMFjwC8DPzbquFwNaucqnsFv_SLiezFZLRKKD5XVLeg4sRLM0fu4n7O6efCTg9TaUN9VJmK8XlLfEJxZkgypBWF3fOyqr3OLLEl6b8P0Jd5VM2ETUeVDYMNzOH2w2S9EzpdTN_9fTHCEPL-i2Bt1tDzsPDt3ji8rPoElRgxP5dylN47AlWAX2Db8aZP4U8A_dGCSl2a_LpMwacqd1vf9pMkaUQijaSzQMh1N" alt="Dune 2" class="rounded" style="width: 52px; height: 74px; object-fit: cover;">
+                  <div>
+                    <div class="fw-bold small">Dune: Hành Tinh Cát 2</div>
+                    <div class="small" style="color: var(--muted);">Viễn tưởng · ★ 8.8</div>
+                  </div>
+                </a>
+                <a href="./watch.html?id=mai" class="text-decoration-none d-flex align-items-center gap-3 p-2 rounded border" style="color: var(--text); border-color: var(--border);">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrADqaQgNtVRsSur1n7M5-F4JF0bn990hNZCO2jVUbZSHDmLUe2Kq0B0sKsSTWjCWDKMIfnFW3SbLB0BEvxb0dvDwZWRoGKL_KIW5KCBOkSxpZ157yERudOtcbGcl8N_P0vjV8WxIBzYJGSwTNl7xnO6PzFNCbayncvVADKdsl0Mzf43zwHi8DY38VF7-CeaWPg2tuuz8Mc2Op6E1l4znl3M58wALqyHu812FeCcMmJDYDyGFVA" alt="Mai" class="rounded" style="width: 52px; height: 74px; object-fit: cover;">
+                  <div>
+                    <div class="fw-bold small">Mai</div>
+                    <div class="small" style="color: var(--muted);">Tâm lý · ★ 8.4</div>
+                  </div>
+                </a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="ac-footer border-top py-4 mt-auto" style="color: var(--muted);">
+      <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small">
+        <div class="d-flex align-items-center gap-2">
+          <span class="ac-brand-badge py-0 px-2">ABSOLUTE CINEMA</span>
+          <span>Dự án Web Developer Advanced (JSA - MindX)</span>
+        </div>
+        <div class="d-flex gap-3">
+          <a href="./index.html" class="text-decoration-none" style="color: inherit;">Trang chủ</a>
+          <a href="./watchlist.html" class="text-decoration-none" style="color: inherit;">Watchlist</a>
+          <a href="./profile.html" class="text-decoration-none" style="color: inherit;">Hồ sơ</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script data-stitch-original-script="5e688fa4693bca3d===../../images/hero_squid_game_2.jpg|||64334921aa5cdb66===../../images/poster_squid_game_2.jpg|||acf4a22dd64a9336===../../images/poster_dark_knight.jpg|||acf4a22dd64a9336===../../images/poster_dark_knight.jpg|||cbfe1bee6bb0265f===../../images/poster_vung_dat_quy_du.jpg|||cbfe1bee6bb0265f===../../images/poster_vung_dat_quy_du.jpg|||505b9f7d5cce16e1===../../images/poster_fight_club.jpg|||505b9f7d5cce16e1===../../images/poster_fight_club.jpg|||a7f908d1491f58dc===../../images/poster_shawshank.jpg|||a7f908d1491f58dc===../../images/poster_shawshank.jpg|||51f42490e0e6d221===../../images/poster_inception.jpg|||51f42490e0e6d221===../../images/poster_inception.jpg|||bdc04992c3eee448===../../images/poster_co_hau_gai.jpg|||bdc04992c3eee448===../../images/poster_co_hau_gai.jpg|||43bb0fd84efb0304===../../images/poster_dune_2.jpg|||43bb0fd84efb0304===../../images/poster_dune_2.jpg|||87d51b31f2448170===../../images/poster_arcane_2.jpg|||87d51b31f2448170===../../images/poster_arcane_2.jpg|||f00bbffc6f752659===../../images/poster_mai.jpg|||f00bbffc6f752659===../../images/poster_mai.jpg|||4fb52f4a98794b4e===../../images/poster_stranger_things.jpg|||4fb52f4a98794b4e===../../images/poster_stranger_things.jpg|||faf7ac602b453b87===../../images/poster_wednesday.jpg|||faf7ac602b453b87===../../images/poster_wednesday.jpg|||4032c2cf19009f76===../../images/poster_oppenheimer.jpg|||4032c2cf19009f76===../../images/poster_oppenheimer.jpg|||81e5cb1b37e6a362===../../images/poster_lat_mat_7.jpg|||81e5cb1b37e6a362===../../images/poster_lat_mat_7.jpg|||0366b94817e167e6===../../images/poster_dem_trang_sai_gon.jpg|||0366b94817e167e6===../../images/poster_dem_trang_sai_gon.jpg|||9b7837f8d82ab990===../../images/poster_hanh_tinh_cat_do.jpg|||9b7837f8d82ab990===../../images/poster_hanh_tinh_cat_do.jpg|||6e0afb3769bbea20===../../images/poster_mat_ma_thoi_gian.jpg|||6e0afb3769bbea20===../../images/poster_mat_ma_thoi_gian.jpg|||4f35eba33bddf57c===../../images/poster_anh_trang_rung_sau.jpg|||4f35eba33bddf57c===../../images/poster_anh_trang_rung_sau.jpg|||cd816c1ccc14eae8===../../images/poster_ban_giao_huong_mua.jpg|||cd816c1ccc14eae8===../../images/poster_ban_giao_huong_mua.jpg|||259d43ea12e89dc3===../../images/poster_ben_doi_hoang_hon.jpg|||259d43ea12e89dc3===../../images/poster_ben_doi_hoang_hon.jpg|||e7802db263823684===../../images/poster_chan_troi_ruc_do.jpg|||e7802db263823684===../../images/poster_chan_troi_ruc_do.jpg|||f7bc8e09c69902e3===../../images/poster_gio_qua_doi_che.jpg|||f7bc8e09c69902e3===../../images/poster_gio_qua_doi_che.jpg">
+    (function () {
+      const CATALOG = [
+        { id: 'squid-game-2', title: 'Squid Game: Mùa 2', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrAFd3LKzxfjW9YgnoFrd8Pk3Mo4r7UVwE4wLgZbz9-50YpKKRckCgS8WS0HwNA3jzrvG6ld8eiqi9OngYIfZoKXvhW29doUC661w_ezMFePQsik0weKw7Fx_lg1_MLDxsgB1hKk-2pE6evomeOss_Ly42eB6dzpib7OfYdvgk6Ih9ZNADHrwP2ef0B-XisqsQq0Q5lI5xlOWRz3rLr6PjSl-ojYsVwdRcELOddooQQM4PA47gjm9fLDtua5', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCYWWxxhVQdjhs-nNvdR7dUzMX9S02Pkbpi4RaCs90eN7R8zKoHGptqtOcInH_I4JY5F-zGYwm3l1aoBjZnJICl2aiaZ2FQdOJH8WZy1iozKpw_JcBwqcmgn8GqK7RnCeSignbIW3dQrHpCV6OSiHEcdqFyHGUHZo5PUZXZyuY5nOjJ5FByaZvsz8RW_VsOyIoUOX7isY_Jp1vQhS9dJLituu35p2HPJCQwFJBR0KhZrCUT3QPz1mCZbf7hufQ', lines: ['[00:02] Trò chơi mới sắp bắt đầu...', '[00:08] Người chơi 456 đã quay trở lại đấu trường.', '[00:15] Hãy giữ vững tinh thần để vượt qua thử thách!'] },
+        { id: 'dark-knight', title: 'Kỵ Sĩ Bóng Đêm', year: '2008', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrBVHUbSgBJqoIrwCkKicMrOmPk6n8tpVkKeVn_HhlOzqc1mb66aWM_7bu6BvvQSxk5xjGfascKqj8OVoD2EBrmL25VWy2AGkuAZK1op3ybxTwcHdLIQ0M3E-6c5toRxfjcTIhQBdXZ1y7k0L2tDpkaD1B5uqvUi4CY_XFQsAfLdUZ5XpuhZoo5aQHq0m0NsAztS7k-cio9ulp49NPnbJ86WijbM30DmQGFY-5Yo1N8CJp8kC4bYz0Yvq_klZw4', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBVHUbSgBJqoIrwCkKicMrOmPk6n8tpVkKeVn_HhlOzqc1mb66aWM_7bu6BvvQSxk5xjGfascKqj8OVoD2EBrmL25VWy2AGkuAZK1op3ybxTwcHdLIQ0M3E-6c5toRxfjcTIhQBdXZ1y7k0L2tDpkaD1B5uqvUi4CY_XFQsAfLdUZ5XpuhZoo5aQHq0m0NsAztS7k-cio9ulp49NPnbJ86WijbM30DmQGFY-5Yo1N8CJp8kC4bYz0Yvq_klZw4', lines: ['[00:02] Gotham chìm trong màn đêm tội ác.', '[00:08] Joker xuất hiện với kế hoạch hỗn loạn.', '[00:15] Người hùng thầm lặng bắt đầu hành động.'] },
+        { id: 'vung-dat-quy-du', title: 'Vùng Đất Quỷ Dữ', year: '2025', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrCOXJF14dbjZMa58-ZnTc3uZeq0jssg45-gy05WiP8B9WHKY-jOh6_fOL5tffq6GVtf433ZWhDrNb8RxRLp2ffjEPil5GTJ_gwe8e3Ud5qD2NG5eo1W26EhuUKJRwkhAELVw39OILwK59yyhygr_4zep2-IPVUW0mILzBeW_40bJ-TGrDs7vNOb9FUuTRzcRDx8exjmoA8c2CYW8_iz4_NBOWJvrAOE3EdfXyJUE8hezX2gfqaXafrS0ixn9m0JNcM', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCOXJF14dbjZMa58-ZnTc3uZeq0jssg45-gy05WiP8B9WHKY-jOh6_fOL5tffq6GVtf433ZWhDrNb8RxRLp2ffjEPil5GTJ_gwe8e3Ud5qD2NG5eo1W26EhuUKJRwkhAELVw39OILwK59yyhygr_4zep2-IPVUW0mILzBeW_40bJ-TGrDs7vNOb9FUuTRzcRDx8exjmoA8c2CYW8_iz4_NBOWJvrAOE3EdfXyJUE8hezX2gfqaXafrS0ixn9m0JNcM', lines: ['[00:02] 2 giờ 17 phút sáng tại thị trấn nhỏ...', '[00:08] Những cánh cửa mở ra trong im lặng.'] },
+        { id: 'fight-club', title: 'Sàn Đấu Sinh Tử', year: '1999', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrBpm5aQwV7QGbX12WSJtmmlqsV3RXyp8fnkMhC3e8d2h_cPn8wRLhy33DvPl4N97HVwIYIAzOPJyji8Yiej7d874ioEa0-wqO6e9q_OlNXkwO1ImsxzbLFCMBWMTCXNVkd9d_c30jbwzqfNeJ2q3DWSbPWOe8Q7wX_r2NWNyflgyUacSSzI4W2Wf1psZLt-HtVtvM7HjuQQgOmdnx_R3c9OWGJsVSlAeQogHcH6WLkHRM5Q_1QU9T_Ln2MbXQ', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrBpm5aQwV7QGbX12WSJtmmlqsV3RXyp8fnkMhC3e8d2h_cPn8wRLhy33DvPl4N97HVwIYIAzOPJyji8Yiej7d874ioEa0-wqO6e9q_OlNXkwO1ImsxzbLFCMBWMTCXNVkd9d_c30jbwzqfNeJ2q3DWSbPWOe8Q7wX_r2NWNyflgyUacSSzI4W2Wf1psZLt-HtVtvM7HjuQQgOmdnx_R3c9OWGJsVSlAeQogHcH6WLkHRM5Q_1QU9T_Ln2MbXQ', lines: ['[00:02] Quy tắc đầu tiên của Fight Club...', '[00:08] Tyler Durden thay đổi mọi thứ.'] },
+        { id: 'shawshank', title: 'Nhà Tù Shawshank', year: '1994', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMbFBIyYarUgg8HqiS1gpoYzPBB9QJ9JcCDEkjgPPvwaGFEcbvTuWv-TG7kuRFSzZBAFVwsyen0Qx0YOgYZqwJpLo3JwigXmBkS7B9mI70jxpgBJnLDMuUsNpdi7tFo5cERafYxKvUx6fKt5NXQgp3Q-NtdfEo39vR-I2HihQp-71-aRnC034omiqajng8HNrUKTP7lojqoiodeyJQHKcYYhNaWJNK4JZtlJHMmaADi9cj6N3jgtNEB0', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMbFBIyYarUgg8HqiS1gpoYzPBB9QJ9JcCDEkjgPPvwaGFEcbvTuWv-TG7kuRFSzZBAFVwsyen0Qx0YOgYZqwJpLo3JwigXmBkS7B9mI70jxpgBJnLDMuUsNpdi7tFo5cERafYxKvUx6fKt5NXQgp3Q-NtdfEo39vR-I2HihQp-71-aRnC034omiqajng8HNrUKTP7lojqoiodeyJQHKcYYhNaWJNK4JZtlJHMmaADi9cj6N3jgtNEB0', lines: ['[00:02] Hy vọng là thứ không bao giờ tắt.', '[00:08] Hai thập kỷ tìm kiếm tự do.'] },
+        { id: 'inception', title: 'Kẻ Đánh Cắp Giấc Mơ', year: '2010', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrAAzAD0JWwBcUsVla-Q7yBk7iVMkpihf1XtutMQKoxJ3sp0elQ3GkwEsZu1y7rVepVJmAHpL4yqaH6IjRVZvlElUSZzZqNVWpN2D11N1jeT7TFgNmQm_KRsXAf_yr2jc-AooWDv9YWQdxntTseD81Cr5CHu6DoDOZ_FfSwCYwaELWNIc9CFVXUErsWps7VsaECEvb1a5apWEPnbriJi1k8fAXNNHX4h9NPDKd6sns3jEErhLxHxZPAqAErU', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAAzAD0JWwBcUsVla-Q7yBk7iVMkpihf1XtutMQKoxJ3sp0elQ3GkwEsZu1y7rVepVJmAHpL4yqaH6IjRVZvlElUSZzZqNVWpN2D11N1jeT7TFgNmQm_KRsXAf_yr2jc-AooWDv9YWQdxntTseD81Cr5CHu6DoDOZ_FfSwCYwaELWNIc9CFVXUErsWps7VsaECEvb1a5apWEPnbriJi1k8fAXNNHX4h9NPDKd6sns3jEErhLxHxZPAqAErU', lines: ['[00:02] Xâm nhập vào tầng sâu tiềm thức...', '[00:08] Con quay vẫn đang xoay trên mặt bàn.'] },
+        { id: 'co-hau-gai', title: 'Cô Hầu Gái', year: '2025', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrDFPUa7Kp-2uJvrF_FVel80e4v1edvhERnsX7aseQYy7crU5frTEzLG7-xKGZ_ftQxQnTX5LG-8FH3bR7qCvkYxxkN86L5ysNQru9trleskQnmBUATmTB_ipKzziP6TdsguHhJwONhD1zwZGU77auFa_wZUKx_8vAkcYguObFqXT-z3j8WgS1Xenu-Zh4IsQsBCcOPg5u8aas7U6YbXhLdkQcmSRbvcoPhFDcK4pZK2vwBQuaZ9g8cwGYq1hQ', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDFPUa7Kp-2uJvrF_FVel80e4v1edvhERnsX7aseQYy7crU5frTEzLG7-xKGZ_ftQxQnTX5LG-8FH3bR7qCvkYxxkN86L5ysNQru9trleskQnmBUATmTB_ipKzziP6TdsguHhJwONhD1zwZGU77auFa_wZUKx_8vAkcYguObFqXT-z3j8WgS1Xenu-Zh4IsQsBCcOPg5u8aas7U6YbXhLdkQcmSRbvcoPhFDcK4pZK2vwBQuaZ9g8cwGYq1hQ', lines: ['[00:02] Bí mật ẩn sau cánh cửa biệt thự.', '[00:08] Không phải ai cũng như vẻ bề ngoài.'] },
+        { id: 'dune-2', title: 'Dune: Hành Tinh Cát 2', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrCiuToZbjSkEjaenvwPnMFjwC8DPzbquFwNaucqnsFv_SLiezFZLRKKD5XVLeg4sRLM0fu4n7O6efCTg9TaUN9VJmK8XlLfEJxZkgypBWF3fOyqr3OLLEl6b8P0Jd5VM2ETUeVDYMNzOH2w2S9EzpdTN_9fTHCEPL-i2Bt1tDzsPDt3ji8rPoElRgxP5dylN47AlWAX2Db8aZP4U8A_dGCSl2a_LpMwacqd1vf9pMkaUQijaSzQMh1N', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCiuToZbjSkEjaenvwPnMFjwC8DPzbquFwNaucqnsFv_SLiezFZLRKKD5XVLeg4sRLM0fu4n7O6efCTg9TaUN9VJmK8XlLfEJxZkgypBWF3fOyqr3OLLEl6b8P0Jd5VM2ETUeVDYMNzOH2w2S9EzpdTN_9fTHCEPL-i2Bt1tDzsPDt3ji8rPoElRgxP5dylN47AlWAX2Db8aZP4U8A_dGCSl2a_LpMwacqd1vf9pMkaUQijaSzQMh1N', lines: ['[00:02] Arrakis — hành tinh của cát và gia vị.', '[00:08] Paul Atreides cùng người Fremen đứng lên.', '[00:15] Cuộc chiến định mệnh bắt đầu.'] },
+        { id: 'arcane-2', title: 'Arcane: Mùa 2', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrA4n8ZRor1lpJfuyUKA5mWT6jhAC4-eh_MqyPUZaIlgyfHi_riqAfFms4d3JvsP9jDeB8nTVzokVlrXvffYkc4mplc4BZq9wRlUP_iT9U0hFVC_KF3XDQnpxVCIxcTZ_XIkQCCeJkiD7ExZ0KV0heydGyQskTwGm_IBswOR4tXs9Z6IZVFIda6oa6D_dZNjEtpw0PqRrIyTFbluLfYDb_jHpQosG3EehCRTzLvDKkmWpLYEbRMu51wftWQ', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrA4n8ZRor1lpJfuyUKA5mWT6jhAC4-eh_MqyPUZaIlgyfHi_riqAfFms4d3JvsP9jDeB8nTVzokVlrXvffYkc4mplc4BZq9wRlUP_iT9U0hFVC_KF3XDQnpxVCIxcTZ_XIkQCCeJkiD7ExZ0KV0heydGyQskTwGm_IBswOR4tXs9Z6IZVFIda6oa6D_dZNjEtpw0PqRrIyTFbluLfYDb_jHpQosG3EehCRTzLvDKkmWpLYEbRMu51wftWQ', lines: ['[00:02] Piltover và Zaun đứng trên bờ vực xung đột.', '[00:08] Vi và Jinx đối đầu trong màn sương.', '[00:15] Sức mạnh Hextech đang thức tỉnh.'] },
+        { id: 'mai', title: 'Mai', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrADqaQgNtVRsSur1n7M5-F4JF0bn990hNZCO2jVUbZSHDmLUe2Kq0B0sKsSTWjCWDKMIfnFW3SbLB0BEvxb0dvDwZWRoGKL_KIW5KCBOkSxpZ157yERudOtcbGcl8N_P0vjV8WxIBzYJGSwTNl7xnO6PzFNCbayncvVADKdsl0Mzf43zwHi8DY38VF7-CeaWPg2tuuz8Mc2Op6E1l4znl3M58wALqyHu812FeCcMmJDYDyGFVA', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrADqaQgNtVRsSur1n7M5-F4JF0bn990hNZCO2jVUbZSHDmLUe2Kq0B0sKsSTWjCWDKMIfnFW3SbLB0BEvxb0dvDwZWRoGKL_KIW5KCBOkSxpZ157yERudOtcbGcl8N_P0vjV8WxIBzYJGSwTNl7xnO6PzFNCbayncvVADKdsl0Mzf43zwHi8DY38VF7-CeaWPg2tuuz8Mc2Op6E1l4znl3M58wALqyHu812FeCcMmJDYDyGFVA', lines: ['[00:02] Sài Gòn những ngày mưa cuối năm...', '[00:08] Cảm ơn anh vì đã đến bên đời em.', '[00:15] Quá khứ không thể định nghĩa tương lai.'] },
+        { id: 'stranger-things', title: 'Stranger Things', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrD5N9PpkRsq194Sjf9e_y5TISWABdXjef-u9ssRl993bm0_LX7nzx0UPAqsFOOHQgLL2TPDrp5EPmzYz9MZCX62CVYZ9EdYv9HUzleYdYQQ2oLAR5Fdn3XTXT2qrWWFtsIeP9iu0-Jq7qm_FwOCXUp0uqb0pfygpgs220unZhT7eGEdmm6RLLbs4WgltPKu5m8wNP3AuDxbFvWVw-mKEx1iGhZueLkdBFzsx6pSUt2_NzhQV_54xrG3Pn21Xzly-fXd', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrD5N9PpkRsq194Sjf9e_y5TISWABdXjef-u9ssRl993bm0_LX7nzx0UPAqsFOOHQgLL2TPDrp5EPmzYz9MZCX62CVYZ9EdYv9HUzleYdYQQ2oLAR5Fdn3XTXT2qrWWFtsIeP9iu0-Jq7qm_FwOCXUp0uqb0pfygpgs220unZhT7eGEdmm6RLLbs4WgltPKu5m8wNP3AuDxbFvWVw-mKEx1iGhZueLkdBFzsx6pSUt2_NzhQV_54xrG3Pn21Xzly-fXd', lines: ['[00:02] Thị trấn Hawkins năm 1986...', '[00:08] Cánh cổng Thế Giới Lộn Ngược đang mở ra.'] },
+        { id: 'wednesday', title: 'Wednesday', year: '2023', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrAfaup2nF-N_Rvz1jUA6YrnZov6qi9K8-zrqFCxZhqR_qJDjpT3cP9loyOJTgH65KOKEIhGZb4q1TJYqbmWLCSrptfG7urS8-XwVvcrX9O9QhqDE83P3f0HALcL2lY3wl-F7KrliQ2J2HCjAjVcv107N31aKGyrQR6-xc0XHFMuvpByeLkN04qx1WwHu3yxfZXn8MEhAffnLrhzwmkXlv-OzXyQ7S8hg-kCz-0ZUIwA90GqTEml_hxP_bJm', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAfaup2nF-N_Rvz1jUA6YrnZov6qi9K8-zrqFCxZhqR_qJDjpT3cP9loyOJTgH65KOKEIhGZb4q1TJYqbmWLCSrptfG7urS8-XwVvcrX9O9QhqDE83P3f0HALcL2lY3wl-F7KrliQ2J2HCjAjVcv107N31aKGyrQR6-xc0XHFMuvpByeLkN04qx1WwHu3yxfZXn8MEhAffnLrhzwmkXlv-OzXyQ7S8hg-kCz-0ZUIwA90GqTEml_hxP_bJm', lines: ['[00:02] Chào mừng đến với Học viện Nevermore.', '[00:08] Mọi bí ẩn đều có lời giải đáp.'] },
+        { id: 'oppenheimer', title: 'Oppenheimer', year: '2023', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrDU3DGIw-R63aMxn_uoxS0VmTtl8WnSszr2AqmxNmYl0wyrs94KVsWUb5SE4XAJm8cAKf8V4gvsGCUlbRQrWnrHcv41DxS5YpwphcL1WOWA0r29UCd4j1DW4lTrUv1gs-awDRHNhQAk4lUeAnWfi79jDof13QQ_-85RUE7uC2J-peOF4sBxp-K0RMByVp4tjvfoTvVZUiFMhYugQlDQcPnf51HSn4xTDa0veE4A1wFeNkwcnV0FIUewsyQAcG0', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDU3DGIw-R63aMxn_uoxS0VmTtl8WnSszr2AqmxNmYl0wyrs94KVsWUb5SE4XAJm8cAKf8V4gvsGCUlbRQrWnrHcv41DxS5YpwphcL1WOWA0r29UCd4j1DW4lTrUv1gs-awDRHNhQAk4lUeAnWfi79jDof13QQ_-85RUE7uC2J-peOF4sBxp-K0RMByVp4tjvfoTvVZUiFMhYugQlDQcPnf51HSn4xTDa0veE4A1wFeNkwcnV0FIUewsyQAcG0', lines: ['[00:02] Dự án Manhattan — cuộc chạy đua thời gian.', '[00:08] Khoảnh khắc thay đổi lịch sử nhân loại.'] },
+        { id: 'lat-mat-7', title: 'Lật Mặt 7: Một Điều Ước', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrAefGY8I868lxRUBiem7Rv0YkpX8qiATzx559HdEt8pNytBixfihvTPKImDuErzVAcHpZ7mn3yzriu8yIf9a8F9z_QbHTrV9LIdkszU7rbSmygrul4vu66IatfkZjwg_Fx3GQgmuA6Fxhr9EZKIPOz0IPPqFlPcDGofPnp4SlyoC7jEqpmKfE67pBZTkm2M9ZEZFVZURjXzUAkZBceXnObIzBwvzVJLVxg8Y71o_bgz4KUGqDvC3uz6gb2_', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAefGY8I868lxRUBiem7Rv0YkpX8qiATzx559HdEt8pNytBixfihvTPKImDuErzVAcHpZ7mn3yzriu8yIf9a8F9z_QbHTrV9LIdkszU7rbSmygrul4vu66IatfkZjwg_Fx3GQgmuA6Fxhr9EZKIPOz0IPPqFlPcDGofPnp4SlyoC7jEqpmKfE67pBZTkm2M9ZEZFVZURjXzUAkZBceXnObIzBwvzVJLVxg8Y71o_bgz4KUGqDvC3uz6gb2_', lines: ['[00:02] Mái ấm vùng cao bình yên của má Hai.', '[00:08] Tình cảm gia đình là điều quý giá nhất.'] },
+        { id: 'dem-trang-sai-gon', title: 'Đêm Trắng Sài Gòn', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrDlHjsmdEM8X9pg_8huoTz-Z8zYMpENSBvowGoacl94zXpr17vXl2ojeWzCyQ9BZ_xY7ykcZZQrdrHXnptvlzXEs2SrQFC0o0gedSJrkrbJJ4Q69jRM2y-Lwm9lS8ycstMiEdNxkz4LK5g_RNYm50TlmszfaEcDwUJwQA3WpxcFYjrO-vxjNldKDCo9-os9aBcFo1IP2YsuM9rlFcHyK4c30X26Z260tagy6jR4PA-KzDWLVT2ySupoh4SYL8J3yNYHWr8', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDlHjsmdEM8X9pg_8huoTz-Z8zYMpENSBvowGoacl94zXpr17vXl2ojeWzCyQ9BZ_xY7ykcZZQrdrHXnptvlzXEs2SrQFC0o0gedSJrkrbJJ4Q69jRM2y-Lwm9lS8ycstMiEdNxkz4LK5g_RNYm50TlmszfaEcDwUJwQA3WpxcFYjrO-vxjNldKDCo9-os9aBcFo1IP2YsuM9rlFcHyK4c30X26Z260tagy6jR4PA-KzDWLVT2ySupoh4SYL8J3yNYHWr8', lines: ['[00:02] Màn đêm buông xuống trên những con phố.', '[00:08] Cuộc truy đuổi không khoan nhượng.'] },
+        { id: 'hanh-tinh-cat-do', title: 'Hành Tinh Cát Đỏ', year: '2025', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrB0VASYr_HucWPz4gAudUpWY7I-558DK3bNowbZIT76kTVgyA5WQp-LoAIt0lexFY4nYB4Eh-8hX5eE3GuPy84NBxwlsK4Er95A96rpjYo3pCY-7xoFeTk4xZC8IjiGjQR9KWkr1EJr5A90zSPNf6djk9IxNIFPdohi87B-dmdQGNYmFIZAq7ZtZKscmZ1EmjphA4nlAYt6SB3fC9w3ZLOxfiQsKmJ-BNpErJBIOxV9sUTWnEc1YQ2XXs4uOi4vnJDj1g', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrB0VASYr_HucWPz4gAudUpWY7I-558DK3bNowbZIT76kTVgyA5WQp-LoAIt0lexFY4nYB4Eh-8hX5eE3GuPy84NBxwlsK4Er95A96rpjYo3pCY-7xoFeTk4xZC8IjiGjQR9KWkr1EJr5A90zSPNf6djk9IxNIFPdohi87B-dmdQGNYmFIZAq7ZtZKscmZ1EmjphA4nlAYt6SB3fC9w3ZLOxfiQsKmJ-BNpErJBIOxV9sUTWnEc1YQ2XXs4uOi4vnJDj1g', lines: ['[00:02] Tín hiệu khẩn cấp từ trạm sao Hỏa.', '[00:08] Bão bụi đang tiến gần khu căn cứ.'] },
+        { id: 'mat-ma-thoi-gian', title: 'Mật Mã Thời Gian', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrCreHKa16z6ty9gROtr2Qu7GS5jYSmmsEBptXM49ZuC1hZYIUm0TUpmiCMafPz1BlIuS76v26cuQrOWrP7zKAizpASLOLYbHUex--JBSjfp5ZmomFz9H5h9BJxndXufxSauaF6EuUGO1U92dMQ6uvlyzshEYxtR39aPOSB3j7a-ZZqfAbDnKNqidZx720MtDrPrPHsc_T0Mq6JlTA8vytCQ_iYc7oa9weiE-QX-uBp08SzpsCyNujdHXtzp5lTRKW5e', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCreHKa16z6ty9gROtr2Qu7GS5jYSmmsEBptXM49ZuC1hZYIUm0TUpmiCMafPz1BlIuS76v26cuQrOWrP7zKAizpASLOLYbHUex--JBSjfp5ZmomFz9H5h9BJxndXufxSauaF6EuUGO1U92dMQ6uvlyzshEYxtR39aPOSB3j7a-ZZqfAbDnKNqidZx720MtDrPrPHsc_T0Mq6JlTA8vytCQ_iYc7oa9weiE-QX-uBp08SzpsCyNujdHXtzp5lTRKW5e', lines: ['[00:02] Thông điệp được giải mã từ năm 2099.', '[00:08] Vòng lặp thời gian sắp khép lại.'] },
+        { id: 'anh-trang-rung-sau', title: 'Ánh Trăng Rừng Sâu', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrCESJLOsdSE_-gcxU87WE6QyS1Q7sUkiOH0q2148KfIZIo6ymqV8USiKPDAHxQTQPwG_cbZahlG4cAvyaQ7Ot-4_NiA5LW3TGaZPY-VdOHiG2HMsbb-Hbt5UZ22acLC4LbuJIiZpAfz-6iIZt-EoII9Ry9LU33HyDfvNU4DPzWV0bRfB-Fi86-Wz13ZKzUsz1-hu_0ZTIiHCOLuPcTiNi_og_3kF6oZaWMRZvRex_0KCq4-1jMsYfv00CkTNWPTs7wLgZWE', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCESJLOsdSE_-gcxU87WE6QyS1Q7sUkiOH0q2148KfIZIo6ymqV8USiKPDAHxQTQPwG_cbZahlG4cAvyaQ7Ot-4_NiA5LW3TGaZPY-VdOHiG2HMsbb-Hbt5UZ22acLC4LbuJIiZpAfz-6iIZt-EoII9Ry9LU33HyDfvNU4DPzWV0bRfB-Fi86-Wz13ZKzUsz1-hu_0ZTIiHCOLuPcTiNi_og_3kF6oZaWMRZvRex_0KCq4-1jMsYfv00CkTNWPTs7wLgZWE', lines: ['[00:02] Tiếng gió rít qua rừng thông đêm trăng.', '[00:08] Đừng bước ra khỏi ánh lửa trại.'] },
+        { id: 'ban-giao-huong-mua', title: 'Bản Giao Hưởng Mưa', year: '2023', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrAprPdDZSVtrqT4ZyyQh4wROR9iDAY7ps474iia1UM56-4yD8TlV7Z9uGX0DTvjYkQsRZQea6bali-kOiQNnsp6ItTke3KzQMuswZCtD5X47hlSUYjFVL4MaGaxgxDZuYaxwjUBqRkKPzgfZyu_OJVdxqNWDiFj4-gryMRBQIpg9z3Wxfnl2-koj-3yhw1qUTstdLpkaerczAwUi6soEFBHXkmWzMkZ4TnA1EPlLPtAPPKdO1y5EcubRiCHrx3GYwC-SVQ', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrAprPdDZSVtrqT4ZyyQh4wROR9iDAY7ps474iia1UM56-4yD8TlV7Z9uGX0DTvjYkQsRZQea6bali-kOiQNnsp6ItTke3KzQMuswZCtD5X47hlSUYjFVL4MaGaxgxDZuYaxwjUBqRkKPzgfZyu_OJVdxqNWDiFj4-gryMRBQIpg9z3Wxfnl2-koj-3yhw1qUTstdLpkaerczAwUi6soEFBHXkmWzMkZ4TnA1EPlLPtAPPKdO1y5EcubRiCHrx3GYwC-SVQ', lines: ['[00:02] Giai điệu dương cầm vang lên giữa cơn mưa.', '[00:08] Những nốt nhạc kết nối hai tâm hồn.'] },
+        { id: 'ben-doi-hoang-hon', title: 'Bên Đồi Hoàng Hôn', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrALc9n9oTSJZoYE_rrXsZjy2kVQiPw9dnGYHVVTFD_YsflW7Q4OJcrudKosmrWeUMRNncMgNKZH24O5K5Zt6viP7NEyIc0BScQeyLK80Hk0FKygF7MRJPd2_uk8ta4SDv0PobD8CTIYBJKXY9HZnaMVqS8F6TdqxNSz_xeUqZ5FusmYMTQtacgel4_5y3UhM2xmCTSi-Xph7ymFpW446yVLNxBW2x8LhaVIrME-VTCpT4jWJboHS3jupZDZrfG54nvhXrU', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrALc9n9oTSJZoYE_rrXsZjy2kVQiPw9dnGYHVVTFD_YsflW7Q4OJcrudKosmrWeUMRNncMgNKZH24O5K5Zt6viP7NEyIc0BScQeyLK80Hk0FKygF7MRJPd2_uk8ta4SDv0PobD8CTIYBJKXY9HZnaMVqS8F6TdqxNSz_xeUqZ5FusmYMTQtacgel4_5y3UhM2xmCTSi-Xph7ymFpW446yVLNxBW2x8LhaVIrME-VTCpT4jWJboHS3jupZDZrfG54nvhXrU', lines: ['[00:02] Ánh nắng cuối ngày trên vùng đồi nước Ý.', '[00:08] Mười năm sau ngày chia xa.'] },
+        { id: 'chan-troi-ruc-do', title: 'Chân Trời Rực Đỏ', year: '2025', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrDETEW0Zv7iZS1PGRKSrWm4m6cwfSiZ4A-DXglLna7um9fq1aOmld-ePAeVz88wvnzzzjS7x5kp7G_zt-yuaf-PArX0VgGJmPupuIUlDiC5V1Zyi1RoasfOlz7p0BehfwdtBI2yKpKWC-4g-1cBNlhInaQGt6ySTVoa2nEaa702t1951cuo0tYyzpPaZFZICCb2Rd22sd2OgLkcQoQT2WfXkuUxKK1br7H7gNKdiDJ3KAxbRI9HdYMcT908Oj-q4ynTyQ', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrDETEW0Zv7iZS1PGRKSrWm4m6cwfSiZ4A-DXglLna7um9fq1aOmld-ePAeVz88wvnzzzjS7x5kp7G_zt-yuaf-PArX0VgGJmPupuIUlDiC5V1Zyi1RoasfOlz7p0BehfwdtBI2yKpKWC-4g-1cBNlhInaQGt6ySTVoa2nEaa702t1951cuo0tYyzpPaZFZICCb2Rd22sd2OgLkcQoQT2WfXkuUxKK1br7H7gNKdiDJ3KAxbRI9HdYMcT908Oj-q4ynTyQ', lines: ['[00:02] Phi đội cất cánh lúc bình minh.', '[00:08] Vượt qua hẻm núi rực lửa.'] },
+        { id: 'gio-qua-doi-che', title: 'Gió Qua Đồi Chè', year: '2024', backdrop: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLn0GE0hagxxHRdeD2nu7ZpMZw1GBAvsZ8OIMexSbkez39J5T11shlbzK4dLTW2BFbCVkyazr7rX5Lk408vpTrNAyFiG7Z-9N7V0bgdyupdWuFAdyQdxed0FNYm00b8dw0xa2SzfPkGnaayGEp46zWYhymj3b0EtU5l9FVMybLkOUVBkapAIC7J_wdLIfgHzHsQY3DXEfpbYZ9gJ7xK0-4AFbe8W9TS__riGgRF_dFZgNZ7HEtev4PU360pnrvGsP', poster: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLn0GE0hagxxHRdeD2nu7ZpMZw1GBAvsZ8OIMexSbkez39J5T11shlbzK4dLTW2BFbCVkyazr7rX5Lk408vpTrNAyFiG7Z-9N7V0bgdyupdWuFAdyQdxed0FNYm00b8dw0xa2SzfPkGnaayGEp46zWYhymj3b0EtU5l9FVMybLkOUVBkapAIC7J_wdLIfgHzHsQY3DXEfpbYZ9gJ7xK0-4AFbe8W9TS__riGgRF_dFZgNZ7HEtev4PU360pnrvGsP', lines: ['[00:02] Sương sớm phủ kín đồi chè cao nguyên.', '[00:08] Ký ức ba thế hệ gắn bó với đất mẹ.'] }
+      ];
+
+      function readLS(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+      }
+      function writeLS(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      // Theme toggle
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('light-mode', isLight);
+        document.documentElement.setAttribute('data-bs-theme', isLight ? 'light' : 'dark');
+        document.getElementById('theme-icon').textContent = isLight ? 'dark_mode' : 'light_mode';
+        document.getElementById('theme-label').textContent = isLight ? 'Tối' : 'Sáng';
+      }
+      let currentTheme = 'dark';
+      try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      applyTheme(currentTheme);
+      document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+        currentTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        try { localStorage.setItem('theme', currentTheme); } catch (e) {}
+        applyTheme(currentTheme);
+      });
+
+      // Load movie by ?id=
+      const params = new URLSearchParams(window.location.search);
+      const movieId = params.get('id') || 'squid-game-2';
+      const movie = CATALOG.find((m) => m.id === movieId) || CATALOG[0];
+
+      document.getElementById('crumb-info-link').textContent = movie.title;
+      document.getElementById('crumb-info-link').href = `./info.html?id=${encodeURIComponent(movie.id)}`;
+      document.getElementById('watch-movie-title').textContent = `${movie.title} — Chọn Tập`;
+      document.getElementById('watch-movie-meta').textContent = `${movie.year} · 4K UHD`;
+      document.getElementById('player-backdrop').src = movie.backdrop;
+
+      // Save to history-${username}
+      const currentUser = readLS('currentUser', null);
+      const username = currentUser && currentUser.username ? currentUser.username : 'guest';
+      const historyKey = `history-${username}`;
+      let history = readLS(historyKey, []);
+      history = history.filter((item) => item.id !== movie.id);
+      history.unshift({ id: movie.id, title: movie.title, poster_path: movie.poster, viewedAt: new Date().toLocaleString('vi-VN') });
+      writeLS(historyKey, history.slice(0, 20));
+
+      // Interactive Video Playback Timer & Controls
+      let playing = false;
+      let currentSec = 0;
+      const totalSec = 180;
+      let speed = 1;
+      let timerId = null;
+      let subEnabled = true;
+
+      const seekBar = document.getElementById('video-seek-bar');
+      const timeLabel = document.getElementById('video-time-label');
+      const statusText = document.getElementById('video-status-text');
+      const liveSub = document.getElementById('live-subtitle');
+      const backdropImg = document.getElementById('player-backdrop');
+
+      function fmtTime(s) {
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const sec = String(Math.floor(s % 60)).padStart(2, '0');
+        return `${m}:${sec}`;
+      }
+
+      function updatePlayerUI() {
+        seekBar.value = String(currentSec);
+        timeLabel.textContent = `${fmtTime(currentSec)} / ${fmtTime(totalSec)}`;
+        const lineIdx = Math.floor((currentSec / 8)) % movie.lines.length;
+        liveSub.textContent = playing ? movie.lines[lineIdx] : 'Đã tạm dừng — Nhấn Phát để tiếp tục xem';
+        liveSub.toggleAttribute('hidden', !subEnabled);
+        backdropImg.style.transform = playing ? 'scale(1.06)' : 'scale(1)';
+      }
+
+      function togglePlay() {
+        playing = !playing;
+        document.getElementById('play-toggle-icon').textContent = playing ? 'pause' : 'play_arrow';
+        statusText.textContent = playing ? `Đang phát (${speed}x) · 4K UHD` : 'Tạm dừng · 4K UHD';
+        if (playing) {
+          timerId = setInterval(() => {
+            currentSec = Math.min(totalSec, currentSec + speed);
+            if (currentSec >= totalSec) {
+              playing = false;
+              clearInterval(timerId);
+              document.getElementById('play-toggle-icon').textContent = 'play_arrow';
+              statusText.textContent = 'Đã phát xong';
+            }
+            updatePlayerUI();
+          }, 1000);
+        } else {
+          clearInterval(timerId);
+        }
+        updatePlayerUI();
+      }
+
+      document.getElementById('play-toggle-btn').addEventListener('click', togglePlay);
+      document.getElementById('rewind-btn').addEventListener('click', () => {
+        currentSec = Math.max(0, currentSec - 10);
+        updatePlayerUI();
+      });
+      document.getElementById('forward-btn').addEventListener('click', () => {
+        currentSec = Math.min(totalSec, currentSec + 10);
+        updatePlayerUI();
+      });
+      seekBar.addEventListener('input', (e) => {
+        currentSec = Number(e.target.value);
+        updatePlayerUI();
+      });
+
+      document.getElementById('sub-toggle-btn').addEventListener('click', (e) => {
+        subEnabled = !subEnabled;
+        e.target.textContent = subEnabled ? 'Phụ đề Việt' : 'Tắt phụ đề';
+        updatePlayerUI();
+      });
+
+      const speeds = [1, 1.25, 1.5, 2];
+      document.getElementById('speed-toggle-btn').addEventListener('click', (e) => {
+        const nextIdx = (speeds.indexOf(speed) + 1) % speeds.length;
+        speed = speeds[nextIdx];
+        e.target.textContent = `${speed}x`;
+        if (playing) statusText.textContent = `Đang phát (${speed}x) · 4K UHD`;
+      });
+
+      document.getElementById('fullscreen-btn').addEventListener('click', () => {
+        const box = document.getElementById('player-container');
+        if (box && box.requestFullscreen) {
+          try { box.requestFullscreen(); } catch (err) {}
+        }
+      });
+
+      // Episode switcher
+      document.querySelectorAll('#episode-list .ac-ep-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#episode-list .ac-ep-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById('player-ep-badge').textContent = btn.getAttribute('data-title');
+          document.getElementById('player-ep-crumb').textContent = `Tập ${btn.getAttribute('data-ep')}`;
+          currentSec = 0;
+          updatePlayerUI();
+        });
+      });
+
+      // Comments per movie
+      const commentsKey = `comments-${movie.id}`;
+      let comments = readLS(commentsKey, [{ username: 'honganh', content: 'Xem mượt và nét quá!', createdAt: '13/12/2026' }]);
+
+      function renderComments() {
+        document.getElementById('watch-comment-count').textContent = String(comments.length);
+        document.getElementById('watch-comments-list').innerHTML = comments.map((c) => `
+          <div class="p-2 rounded border" style="border-color: var(--border); background-color: var(--surface);">
+            <div class="d-flex justify-content-between small">
+              <strong>${c.username}</strong>
+              <span class="font-mono-num" style="color: var(--muted);">${c.createdAt}</span>
+            </div>
+            <p class="mb-0 small">${c.content}</p>
+          </div>
+        `).join('');
+      }
+      renderComments();
+
+      document.getElementById('watch-comment-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('watch-comment-input');
+        const txt = (inp.value || '').trim();
+        if (!txt) return;
+        comments.unshift({ username, content: txt, createdAt: new Date().toLocaleDateString('vi-VN') });
+        writeLS(commentsKey, comments);
+        inp.value = '';
+        renderComments();
+      });
+
+      updatePlayerUI();
+    })();
+  </script>
+
+
+</body></html>

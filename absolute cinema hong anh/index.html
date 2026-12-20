@@ -1,0 +1,1094 @@
+<!DOCTYPE html><html lang="vi" data-bs-theme="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Absolute Cinema — Trang chủ (index.html)</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0d0f14;
+      --surface: #161922;
+      --card: #1d212d;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8f9fa;
+      --muted: #adb5bd;
+      --accent: #e50914;
+      --accent-hover: #c40812;
+      --gold: #f5c518;
+    }
+
+    body.light-mode {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --border: rgba(0, 0, 0, 0.12);
+      --text: #181a1f;
+      --muted: #5a6270;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+    }
+
+    .font-mono-num {
+      font-family: 'Red Hat Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      vertical-align: middle;
+      overflow: hidden;
+    }
+
+    .ac-navbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ac-brand-badge {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 0.3rem 0.65rem;
+      border-radius: 0.4rem;
+    }
+
+    .ac-hero {
+      position: relative;
+      min-height: 440px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      background-color: #111318;
+      border: 1px solid var(--border);
+    }
+
+    .ac-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .ac-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(10, 12, 16, 0.94) 0%, rgba(10, 12, 16, 0.72) 55%, rgba(10, 12, 16, 0.35) 100%);
+    }
+
+    .ac-movie-card {
+      background-color: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ac-movie-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .ac-poster-wrap {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      overflow: hidden;
+      background-color: #14171f;
+    }
+
+    .ac-poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ac-watchlist-btn {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      background-color: rgba(15, 17, 22, 0.85);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ac-watchlist-btn.is-saved {
+      background-color: var(--gold);
+      color: #000000;
+      border-color: var(--gold);
+    }
+
+    .ac-btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .ac-btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .ac-chip {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .ac-chip.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .ac-footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* Thanh trượt phim ngang + nút mũi tên trái phải */
+    .ac-carousel-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 0.25rem 0.15rem 0.5rem;
+    }
+    .ac-carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+    .ac-carousel-item {
+      flex: 0 0 184px;
+    }
+    .ac-carousel-item .ac-movie-card.is-focused {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 197, 24, 0.35);
+    }
+    .ac-arrow-btn {
+      position: absolute;
+      top: 42%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 42px;
+      height: 56px;
+      border-radius: 0.5rem;
+      background-color: rgba(13, 15, 20, 0.86);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ac-arrow-btn:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="min-vh-100 d-flex flex-column">
+
+    <!-- Thanh điều hướng chính (Header chung toàn trang) -->
+    <header class="sticky-top ac-navbar">
+      <nav class="navbar navbar-expand-lg py-2">
+        <div class="container">
+          <a class="navbar-brand d-flex align-items-center gap-2" href="./index.html">
+            <span class="ac-brand-badge">ABSOLUTE</span>
+            <span class="fw-bold">CINEMA</span>
+          </a>
+
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Mở menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse gap-3" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link active fw-semibold" href="./index.html">Trang chủ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="./search.html">Tìm kiếm</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link d-flex align-items-center gap-1" href="./watchlist.html">
+                  <span>Watchlist</span>
+                  <span id="nav-watchlist-badge" class="badge rounded-pill text-bg-warning font-mono-num">0</span>
+                </a>
+              </li>
+            </ul>
+
+            <!-- Thanh tìm kiếm chuyển sang search.html?q=... -->
+            <form id="header-search-form" class="d-flex me-lg-2 mb-2 mb-lg-0" role="search">
+              <input id="header-search-input" class="form-control form-control-sm" type="search" placeholder="Tìm phim TMDB..." aria-label="Tìm kiếm phim">
+            </form>
+
+            <!-- Nút chuyển Dark/Light Mode & Auth -->
+            <div class="d-flex align-items-center gap-2">
+              <button id="theme-toggle-btn" type="button" class="btn btn-sm d-inline-flex align-items-center gap-1" style="color: var(--text); border: 1px solid var(--border);" aria-label="Chuyển đổi Sáng Tối">
+                <span id="theme-icon" class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">light_mode</span>
+                <span id="theme-label">Sáng</span>
+              </button>
+              <div id="header-auth-area" class="d-flex align-items-center gap-2">
+                <a href="./login.html" class="btn ac-btn-primary btn-sm">Đăng nhập</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="flex-grow-1 py-4">
+      <div class="container d-flex flex-column gap-5">
+
+        <!-- Hero Banner Phim Nổi Bật -->
+        <section aria-label="Phim nổi bật">
+          <div class="ac-hero d-flex align-items-end p-4 p-md-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAFd3LKzxfjW9YgnoFrd8Pk3Mo4r7UVwE4wLgZbz9-50YpKKRckCgS8WS0HwNA3jzrvG6ld8eiqi9OngYIfZoKXvhW29doUC661w_ezMFePQsik0weKw7Fx_lg1_MLDxsgB1hKk-2pE6evomeOss_Ly42eB6dzpib7OfYdvgk6Ih9ZNADHrwP2ef0B-XisqsQq0Q5lI5xlOWRz3rLr6PjSl-ojYsVwdRcELOddooQQM4PA47gjm9fLDtua5" alt="Squid Game: Mùa 2" class="ac-hero-img">
+            <div class="ac-hero-scrim"></div>
+
+            <div class="position-relative z-1 text-white" style="max-width: 640px;">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge text-bg-danger">TMDB TRENDING #1</span>
+                <span class="badge bg-dark border border-secondary font-mono-num">2024 · 7 TẬP · 18+</span>
+              </div>
+
+              <h1 class="display-6 fw-bold mb-2">Squid Game: Mùa 2</h1>
+              <p class="text-light opacity-75 mb-3">
+                Ba năm sau khi giành chiến thắng tại trò chơi sinh tử, Seong Gi-hun quyết tâm quay trở lại đấu trường bí ẩn để vạch trần tổ chức đứng sau.
+              </p>
+
+              <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <div class="d-flex align-items-center gap-1">
+                  <span class="material-symbols-outlined text-warning" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 20px;" aria-hidden="true">star</span>
+                  <span id="hero-avg-rating" class="fw-bold font-mono-num">4.8</span>
+                  <span class="small text-light opacity-75 font-mono-num">/ 5</span>
+                </div>
+                <span class="small text-light opacity-75">Dữ liệu đồng bộ theo tài khoản</span>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2">
+                <a href="./watch.html" class="btn ac-btn-primary d-inline-flex align-items-center gap-1 px-4">
+                  <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1; font-size: 20px;" aria-hidden="true">play_arrow</span>
+                  <span>Xem phim ngay</span>
+                </a>
+                <button id="hero-trailer-btn" type="button" class="btn btn-outline-light d-inline-flex align-items-center gap-1 px-3">
+                  <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">movie</span>
+                  <span>Xem Trailer</span>
+                </button>
+                <a href="./info.html?id=squid-game-2" class="btn btn-outline-light d-inline-flex align-items-center gap-1 px-3">
+                  <span>Chi tiết</span>
+                </a>
+                <button id="hero-watchlist-btn" type="button" class="btn btn-outline-light d-inline-flex align-items-center gap-1 px-3">
+                  <span id="hero-watchlist-icon" class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bookmark_add</span>
+                  <span id="hero-watchlist-text">Thêm vào Watchlist</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Thanh trượt phim ngang (Nút mũi tên trái/phải & phím ArrowLeft/ArrowRight) -->
+        <section id="featured-carousel" aria-label="Phim tuyển chọn lướt ngang">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-3">
+            <div>
+              <h2 class="h4 fw-bold mb-1">Phim Tuyển Chọn &amp; Kinh Điển</h2>
+              <p class="small mb-0" style="color: var(--muted);">Nhấn nút mũi tên hai bên hoặc phím <strong>◀ / ▶</strong> trên bàn phím để di chuyển và chọn phim</p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <button id="header-prev-btn" type="button" aria-label="Di chuyển sang trái" class="btn btn-sm d-inline-flex align-items-center justify-content-center" style="color: var(--text); border: 1px solid var(--border);">
+                <span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+              </button>
+              <button id="header-next-btn" type="button" aria-label="Di chuyển sang phải" class="btn btn-sm d-inline-flex align-items-center justify-content-center" style="color: var(--text); border: 1px solid var(--border);">
+                <span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="position-relative">
+            <button id="carousel-prev-btn" type="button" aria-label="Xem phim bên trái" class="ac-arrow-btn start-0">
+              <span class="material-symbols-outlined" style="font-size: 26px;">chevron_left</span>
+            </button>
+
+            <div id="carousel-track" class="ac-carousel-track" tabindex="0" aria-label="Danh sách phim lướt ngang"></div>
+
+            <button id="carousel-next-btn" type="button" aria-label="Xem phim bên phải" class="ac-arrow-btn end-0">
+              <span class="material-symbols-outlined" style="font-size: 26px;">chevron_right</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Thông tin chi tiết phim đang chọn & Diễn viên tham gia quay phim -->
+        <section id="movie-spotlight" aria-label="Thông tin phim đang chọn và diễn viên">
+          <div class="p-4 rounded-3 border" style="background-color: var(--surface); border-color: var(--border);">
+            <div class="row g-4 align-items-center">
+              <div class="col-12 col-md-3 col-lg-2">
+                <div class="rounded-3 overflow-hidden border" style="border-color: var(--border); aspect-ratio: 2/3;">
+                  <img id="spotlight-poster" src="https://lh3.googleusercontent.com/aida/ALJJyrBVHUbSgBJqoIrwCkKicMrOmPk6n8tpVkKeVn_HhlOzqc1mb66aWM_7bu6BvvQSxk5xjGfascKqj8OVoD2EBrmL25VWy2AGkuAZK1op3ybxTwcHdLIQ0M3E-6c5toRxfjcTIhQBdXZ1y7k0L2tDpkaD1B5uqvUi4CY_XFQsAfLdUZ5XpuhZoo5aQHq0m0NsAztS7k-cio9ulp49NPnbJ86WijbM30DmQGFY-5Yo1N8CJp8kC4bYz0Yvq_klZw4" alt="Poster phim đang chọn" class="w-100 h-100" style="object-fit: cover;">
+                </div>
+              </div>
+              <div class="col-12 col-md-9 col-lg-10 d-flex flex-column gap-2">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <span class="badge text-bg-danger" id="spotlight-genre">Hành động</span>
+                  <span class="badge bg-dark border border-secondary font-mono-num" id="spotlight-meta">2008 · 2h 32m · Mỹ</span>
+                  <span class="small fw-bold font-mono-num text-warning" id="spotlight-rating">★ 9.1</span>
+                </div>
+                <h3 class="h4 fw-bold mb-0" id="spotlight-title">Kỵ Sĩ Bóng Đêm</h3>
+                <p class="small mb-1" style="color: var(--muted);" id="spotlight-director">Đạo diễn: Christopher Nolan</p>
+                <p class="small mb-2" style="max-width: 72ch;" id="spotlight-synopsis">
+                  Batman hợp tác cùng Ủy viên Gordon và Công tố viên Harvey Dent để triệt phá thế lực tội phạm tại Gotham, nhưng phải đối đầu với tên tội phạm thiên tài Joker.
+                </p>
+                <div>
+                  <div class="small fw-semibold mb-2">Diễn viên tham gia quay phim:</div>
+                  <div id="spotlight-cast" class="d-flex flex-wrap gap-2"></div>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <a id="spotlight-watch-btn" href="./watch.html?id=dark-knight" class="btn ac-btn-primary btn-sm px-3">Xem phim ngay</a>
+                  <button id="spotlight-trailer-btn" type="button" class="btn btn-sm px-3 d-inline-flex align-items-center gap-1" style="color: var(--text); border: 1px solid var(--border);">
+                    <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">movie</span>
+                    <span>Xem Trailer</span>
+                  </button>
+                  <a id="spotlight-info-btn" href="./info.html?id=dark-knight" class="btn btn-sm px-3" style="color: var(--text); border: 1px solid var(--border);">Trang chi tiết &amp; Bình luận</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Danh mục phim TMDB (Popular / Trending / Top Rated) & Thể loại phim -->
+        <section id="movie-catalog" aria-label="Danh mục phim TMDB">
+          <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+            <div>
+              <h2 class="h4 fw-bold mb-1">Khám Phá Kho Phim TMDB</h2>
+              <p class="small mb-0" style="color: var(--muted);">Chọn danh mục, lọc theo thể loại hoặc lưu nhanh vào Watchlist</p>
+            </div>
+            <span id="movie-count-label" class="small font-mono-num" style="color: var(--muted);">22 bộ phim</span>
+          </div>
+
+          <!-- Tab chuyển đổi Endpoint TMDB -->
+          <div class="d-flex flex-wrap gap-2 mb-3" id="category-tabs">
+            <button type="button" data-endpoint="popular" class="btn rounded-pill px-3 py-1 ac-chip active">Phổ biến (Popular)</button>
+            <button type="button" data-endpoint="trending" class="btn rounded-pill px-3 py-1 ac-chip">Thịnh hành tuần (Trending)</button>
+            <button type="button" data-endpoint="top_rated" class="btn rounded-pill px-3 py-1 ac-chip">Điểm cao nhất (Top Rated)</button>
+          </div>
+
+          <!-- Bộ lọc thể loại phim -->
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-4" id="genre-tabs" aria-label="Lọc theo thể loại phim">
+            <span class="small fw-semibold me-1" style="color: var(--muted);">Thể loại:</span>
+            <button type="button" data-genre="all" class="btn rounded-pill px-3 py-1 ac-chip active">Tất cả</button>
+            <button type="button" data-genre="Hành động" class="btn rounded-pill px-3 py-1 ac-chip">Hành động</button>
+            <button type="button" data-genre="Viễn tưởng" class="btn rounded-pill px-3 py-1 ac-chip">Viễn tưởng</button>
+            <button type="button" data-genre="Kinh dị" class="btn rounded-pill px-3 py-1 ac-chip">Kinh dị</button>
+            <button type="button" data-genre="Tâm lý" class="btn rounded-pill px-3 py-1 ac-chip">Tâm lý</button>
+            <button type="button" data-genre="Chính kịch" class="btn rounded-pill px-3 py-1 ac-chip">Chính kịch</button>
+            <button type="button" data-genre="Bí ẩn" class="btn rounded-pill px-3 py-1 ac-chip">Bí ẩn</button>
+            <button type="button" data-genre="Sinh tồn" class="btn rounded-pill px-3 py-1 ac-chip">Sinh tồn</button>
+            <button type="button" data-genre="Hoạt hình" class="btn rounded-pill px-3 py-1 ac-chip">Hoạt hình</button>
+            <button type="button" data-genre="Lãng mạn" class="btn rounded-pill px-3 py-1 ac-chip">Lãng mạn</button>
+          </div>
+
+          <!-- Lưới thẻ phim Bootstrap 5 -->
+          <div id="movie-grid" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4"></div>
+        </section>
+
+        <!-- Khu vực Diễn viên đã quay phim -->
+        <section id="cast-showcase" aria-label="Các diễn viên đã quay phim">
+          <div class="mb-3">
+            <h2 class="h4 fw-bold mb-1">Diễn Viên Đã Quay Phim</h2>
+            <p class="small mb-0" style="color: var(--muted);">Những gương mặt nổi bật góp mặt trong các bộ phim trên Absolute Cinema</p>
+          </div>
+          <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3">
+            <div class="col">
+              <a href="./info.html?id=squid-game-2" class="text-decoration-none ac-movie-card p-3 align-items-center text-center" style="color: var(--text);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgrZuNv9up3DvdNY_ihBdNjm8nzDMH6hVkzl4zsxWxOZYAMU1GGBqcck1VWV0Bvp0d06qFw_83uOQQMkrb2NcGo09SttzAuEDDCci8ERiHGq0waf5QLYru7eGNMAaP2t8BUdMbetNmDQcoMczzHibBx513dg1XijQ0cgIB7XTEJu_G-7Yzk5HOOiQ7SdvdmIwKqjojDmzdTXiC8w6h3eZBrl_mBcDxPsIVez4o2B3bM2E4ewSQY-L-tzXUDHg" alt="Lee Jung-jae" class="rounded-circle mb-2" style="width: 84px; height: 84px; object-fit: cover;">
+                <h3 class="small fw-bold mb-1">Lee Jung-jae</h3>
+                <p class="small mb-0" style="color: var(--muted);">Squid Game: Mùa 2</p>
+              </a>
+            </div>
+            <div class="col">
+              <a href="./info.html?id=dune-2" class="text-decoration-none ac-movie-card p-3 align-items-center text-center" style="color: var(--text);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrARmahOWRHSycngS47xqL5G-ii3EMa8kJH1HbWCcnmarAyxAOZA6e5hjl4QPIOAWo--RkS3PXjW5Qwi1-YIQUBNXKaJ8hPE_f0ZlZ3irN6-pAXve11KC9cf-dJZiYTJhOBEsby0F6E7fc5P14rmfg7d6OzbkaUi9KbGPOvpVjMmDPHxVQo4DYFfqi2HvG5Ae_R9hTZ-1tjb6baVws3P7xpBoVIklc4MHSXaJRoMs86_KrpYiSk4svRRuQ" alt="Timothée Chalamet" class="rounded-circle mb-2" style="width: 84px; height: 84px; object-fit: cover;">
+                <h3 class="small fw-bold mb-1">Timothée Chalamet</h3>
+                <p class="small mb-0" style="color: var(--muted);">Dune: Hành Tinh Cát 2</p>
+              </a>
+            </div>
+            <div class="col">
+              <a href="./info.html?id=dune-2" class="text-decoration-none ac-movie-card p-3 align-items-center text-center" style="color: var(--text);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwPTI7Pl34N-a0NpFaJiS-6punuL3t8uxDRCegsdOtTnLVyf4BBG9JQ-3HcVFH9yhp4mughmQfXdteNzHWjzLVHxMbdM03swFhFM1YxZMRISO-owvckSTOLD8zm8zH4ydhAKD1SMVhks8QGJwskApndgeT6H1MnS_sz5fnT35t-3qsNnzzFvmM1EX0v6n73gqJ68nIEhxPBE2y67wYgKo6VcxXaOVraVIlGK95dAPxmhdtllquygcv" alt="Zendaya" class="rounded-circle mb-2" style="width: 84px; height: 84px; object-fit: cover;">
+                <h3 class="small fw-bold mb-1">Zendaya</h3>
+                <p class="small mb-0" style="color: var(--muted);">Dune: Hành Tinh Cát 2</p>
+              </a>
+            </div>
+            <div class="col">
+              <a href="./info.html?id=oppenheimer" class="text-decoration-none ac-movie-card p-3 align-items-center text-center" style="color: var(--text);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBBTWGMm_44zBfooggpUCOZIEY4K22SwCo17puKfnafu7XPSli2YNESJ2in0FKLo_kXRReNwoOrT9u8I8bG9PKW_IT7ixgqTUHb0IYoNt59hyNVx9ICdnlkzNkEhIQX75tkYjBYphYROcGVCaeS5aBXelpHkYhT0AFKW5u29iqQDFHCtDhMoWyC7Nxot6BIWcq-Dxthf1Aux5Uu5nDmGXmJeVAKZXPL7uZtDS_J0301OhRu7NBu-vIgxgkt1urcfQ" alt="Cillian Murphy" class="rounded-circle mb-2" style="width: 84px; height: 84px; object-fit: cover;">
+                <h3 class="small fw-bold mb-1">Cillian Murphy</h3>
+                <p class="small mb-0" style="color: var(--muted);">Oppenheimer</p>
+              </a>
+            </div>
+            <div class="col">
+              <a href="./info.html?id=mai" class="text-decoration-none ac-movie-card p-3 align-items-center text-center" style="color: var(--text);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAa0mecHOhYMCoo5nxN0cp1FRZc2IXoEhTovhI-BFCJa7ZRWs0sh6w47lB36lEFx7nos5hRfVpyAtb3PNjh7jDjnuags0sKCFdhhFpUeBFkHF3ajpy1GlmPp5sGTY6eVAwjjOOEpLEvbSTGdMxbrNd-XLD935I2INwOMcucyrpOrwbB2n2EmzSnxwJVCXlabZ2GFmzZm9EqgRby4Z_7TQtBbBfOI_EUhdyN04lvBYOhcLoi9zWoLmf0utiIFeK41Q" alt="Phương Anh Đào" class="rounded-circle mb-2" style="width: 84px; height: 84px; object-fit: cover;">
+                <h3 class="small fw-bold mb-1">Phương Anh Đào</h3>
+                <p class="small mb-0" style="color: var(--muted);">Mai</p>
+              </a>
+            </div>
+            <div class="col">
+              <a href="./info.html?id=wednesday" class="text-decoration-none ac-movie-card p-3 align-items-center text-center" style="color: var(--text);">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcK0tqCa26uCmG_Oh8ESUOyAC0SmZaKjubPjViVfYvlrlgbHpsr-i7NgoqE6W52ut4AVmTIBHFI-B7GsdpTJinIPaMptPpDLI-ugCsjYqJTrC9zkPOPKLfXpq8JTR4mxMJgVinXkxhidc9tWGz3CJZ5TfNDmTwvUI-Lv56UxZ1Q1M9U0wuOQXvg2m0f-X5W06UYX7jF40RlIH-hUXUHcKMhu8hP2mPq6bgAnjLBy7CGZl_BMJfqogXjJHczDo" alt="Jenna Ortega" class="rounded-circle mb-2" style="width: 84px; height: 84px; object-fit: cover;">
+                <h3 class="small fw-bold mb-1">Jenna Ortega</h3>
+                <p class="small mb-0" style="color: var(--muted);">Wednesday</p>
+              </a>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Chân trang -->
+    <footer class="ac-footer py-4 mt-auto">
+      <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-2 small">
+        <div class="d-flex align-items-center gap-2">
+          <span class="ac-brand-badge py-0 px-2">ABSOLUTE CINEMA</span>
+          <span>Dự án Web Developer Advanced (JSA - MindX)</span>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="./index.html" class="text-decoration-none" style="color: inherit;">Trang chủ</a>
+          <a href="./search.html" class="text-decoration-none" style="color: inherit;">Tìm kiếm</a>
+          <a href="./watchlist.html" class="text-decoration-none" style="color: inherit;">Watchlist</a>
+          <a href="./profile.html" class="text-decoration-none" style="color: inherit;">Hồ sơ</a>
+          <a href="./admin.html" class="text-decoration-none" style="color: inherit;">Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Chatbot AI Gợi ý phim (config.js) -->
+    <div class="position-fixed bottom-0 end-0 p-3 z-3" style="max-width: 340px;">
+      <div id="chatbot-panel" hidden class="rounded-3 border shadow-lg mb-2 overflow-hidden" style="background-color: var(--surface); border-color: var(--border);">
+        <div class="px-3 py-2 d-flex justify-content-between align-items-center" style="background-color: var(--accent); color: #ffffff;">
+          <strong class="small">Trợ lý AI Gợi Ý Phim</strong>
+          <button id="chatbot-close-btn" type="button" class="btn btn-sm p-0 text-white" aria-label="Đóng Chatbot">
+            <span class="material-symbols-outlined" style="font-size: 18px;">close</span>
+          </button>
+        </div>
+        <div id="chatbot-messages" class="p-3 d-flex flex-column gap-2 small" style="max-height: 220px; overflow-y: auto;">
+          <div class="p-2 rounded" style="background-color: var(--card);">Xin chào! Bạn muốn tìm phim thể loại gì hôm nay (ví dụ: sinh tồn, viễn tưởng, tâm lý)?</div>
+        </div>
+        <form id="chatbot-form" class="p-2 border-top d-flex gap-2" style="border-color: var(--border);">
+          <input id="chatbot-input" type="text" class="form-control form-control-sm" placeholder="Nhập thể loại hoặc tâm trạng..." required>
+          <button type="submit" class="btn ac-btn-primary btn-sm">Gửi</button>
+        </form>
+      </div>
+      <div class="d-flex justify-content-end">
+        <button id="chatbot-toggle-btn" type="button" class="btn ac-btn-primary rounded-pill shadow d-inline-flex align-items-center gap-1 px-3 py-2">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">smart_toy</span>
+          <span>Hỏi AI Phim</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Modal Xem Trailer Phim -->
+  <div class="modal fade" id="trailerModal" tabindex="-1" aria-labelledby="trailerModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content" style="background-color: var(--surface); color: var(--text); border: 1px solid var(--border);">
+        <div class="modal-header" style="border-bottom-color: var(--border);">
+          <div>
+            <h2 class="modal-title h5 fw-bold mb-0" id="trailerModalTitle">Trailer phim</h2>
+            <p class="small mb-0" style="color: var(--muted);" id="trailerModalMeta"></p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio ratio-16x9 position-relative bg-black overflow-hidden">
+            <img id="trailerBackdrop" src="https://lh3.googleusercontent.com/aida/ALJJyrAFd3LKzxfjW9YgnoFrd8Pk3Mo4r7UVwE4wLgZbz9-50YpKKRckCgS8WS0HwNA3jzrvG6ld8eiqi9OngYIfZoKXvhW29doUC661w_ezMFePQsik0weKw7Fx_lg1_MLDxsgB1hKk-2pE6evomeOss_Ly42eB6dzpib7OfYdvgk6Ih9ZNADHrwP2ef0B-XisqsQq0Q5lI5xlOWRz3rLr6PjSl-ojYsVwdRcELOddooQQM4PA47gjm9fLDtua5" alt="Khung hình trailer" class="w-100 h-100" style="object-fit: cover; opacity: 0.45; transition: transform 8s ease;">
+            <div class="position-absolute inset-0 d-flex flex-column justify-content-between p-4" style="background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.88) 100%);">
+              <div class="d-flex align-items-center justify-content-between">
+                <span class="badge text-bg-danger">OFFICIAL TRAILER</span>
+                <span id="trailerStatusBadge" class="badge bg-dark border border-secondary font-mono-num">Sẵn sàng phát</span>
+              </div>
+              <div class="text-center my-auto">
+                <button id="trailerPlayToggle" type="button" class="btn ac-btn-primary rounded-circle d-inline-flex align-items-center justify-content-center shadow-lg" style="width: 68px; height: 68px;" aria-label="Phát hoặc tạm dừng trailer">
+                  <span id="trailerPlayIcon" class="material-symbols-outlined" style="font-size: 36px; font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+                <p id="trailerCaption" class="text-white small mt-3 mx-auto mb-0" style="max-width: 540px; text-shadow: 0 1px 4px rgba(0,0,0,0.9);"></p>
+              </div>
+              <div class="d-flex flex-column gap-2">
+                <div class="progress" style="height: 5px; background-color: rgba(255,255,255,0.2);">
+                  <div id="trailerProgressBar" class="progress-bar bg-danger" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between small text-white-50 font-mono-num">
+                  <span id="trailerTimeLabel">00:00 / 01:45</span>
+                  <span>HD 1080p · Phụ đề Tiếng Việt</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer justify-content-between" style="border-top-color: var(--border);">
+          <span class="small" style="color: var(--muted);" id="trailerCastLine"></span>
+          <div class="d-flex gap-2">
+            <a id="trailerWatchFullBtn" href="./watch.html" class="btn ac-btn-primary btn-sm px-3">Xem phim đầy đủ</a>
+            <button type="button" class="btn btn-sm px-3" data-bs-dismiss="modal" style="color: var(--text); border: 1px solid var(--border);">Đóng</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script data-stitch-original-script="acf4a22dd64a9336===../../images/poster_dark_knight.jpg|||cbfe1bee6bb0265f===../../images/poster_vung_dat_quy_du.jpg|||505b9f7d5cce16e1===../../images/poster_fight_club.jpg|||a7f908d1491f58dc===../../images/poster_shawshank.jpg|||7511b818ffea2491===../../images/poster_inception.jpg|||bdc04992c3eee448===../../images/poster_co_hau_gai.jpg|||64334921aa5cdb66===../../images/poster_squid_game_2.jpg|||43bb0fd84efb0304===../../images/poster_dune_2.jpg|||87d51b31f2448170===../../images/poster_arcane_2.jpg|||f00bbffc6f752659===../../images/poster_mai.jpg|||4fb52f4a98794b4e===../../images/poster_stranger_things.jpg|||faf7ac602b453b87===../../images/poster_wednesday.jpg|||4032c2cf19009f76===../../images/poster_oppenheimer.jpg|||81e5cb1b37e6a362===../../images/poster_lat_mat_7.jpg|||0366b94817e167e6===../../images/poster_dem_trang_sai_gon.jpg|||9b7837f8d82ab990===../../images/poster_hanh_tinh_cat_do.jpg|||6e0afb3769bbea20===../../images/poster_mat_ma_thoi_gian.jpg|||4f35eba33bddf57c===../../images/poster_anh_trang_rung_sau.jpg|||cd816c1ccc14eae8===../../images/poster_ban_giao_huong_mua.jpg|||259d43ea12e89dc3===../../images/poster_ben_doi_hoang_hon.jpg|||e7802db263823684===../../images/poster_chan_troi_ruc_do.jpg|||f7bc8e09c69902e3===../../images/poster_gio_qua_doi_che.jpg|||64334921aa5cdb66===../../images/poster_squid_game_2.jpg|||43bb0fd84efb0304===../../images/poster_dune_2.jpg">
+    (function () {
+      // 1. Cấu hình Public API TMDB & dữ liệu dự phòng khi offline
+      const TMDB_API_KEY = 'YOUR_KEY';
+      const TMDB_BASE = 'https://api.themoviedb.org/3';
+
+      const FALLBACK_MOVIES = [
+        { id: 'dark-knight', title: 'Kỵ Sĩ Bóng Đêm', year: '2008', duration: '2h 32m', country: 'Mỹ', director: 'Christopher Nolan', genre: 'Hành động', vote_average: 9.1, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrBVHUbSgBJqoIrwCkKicMrOmPk6n8tpVkKeVn_HhlOzqc1mb66aWM_7bu6BvvQSxk5xjGfascKqj8OVoD2EBrmL25VWy2AGkuAZK1op3ybxTwcHdLIQ0M3E-6c5toRxfjcTIhQBdXZ1y7k0L2tDpkaD1B5uqvUi4CY_XFQsAfLdUZ5XpuhZoo5aQHq0m0NsAztS7k-cio9ulp49NPnbJ86WijbM30DmQGFY-5Yo1N8CJp8kC4bYz0Yvq_klZw4', synopsis: 'Batman hợp tác cùng Ủy viên Gordon và Công tố viên Harvey Dent để triệt phá thế lực tội phạm tại Gotham, đối đầu với Joker.', cast: ['Christian Bale (Bruce Wayne)', 'Heath Ledger (Joker)', 'Gary Oldman (Gordon)'] },
+        { id: 'vung-dat-quy-du', title: 'Vùng Đất Quỷ Dữ', year: '2025', duration: '2h 08m', country: 'Mỹ', director: 'Zach Cregger', genre: 'Kinh dị', vote_average: 7.4, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCOXJF14dbjZMa58-ZnTc3uZeq0jssg45-gy05WiP8B9WHKY-jOh6_fOL5tffq6GVtf433ZWhDrNb8RxRLp2ffjEPil5GTJ_gwe8e3Ud5qD2NG5eo1W26EhuUKJRwkhAELVw39OILwK59yyhygr_4zep2-IPVUW0mILzBeW_40bJ-TGrDs7vNOb9FUuTRzcRDx8exjmoA8c2CYW8_iz4_NBOWJvrAOE3EdfXyJUE8hezX2gfqaXafrS0ixn9m0JNcM', synopsis: 'Những vụ mất tích bí ẩn liên tiếp xảy ra trong thị trấn nhỏ vào lúc 2 giờ 17 phút sáng, hé lộ thế lực hắc ám.', cast: ['Josh Brolin', 'Julia Garner', 'Alden Ehrenreich'] },
+        { id: 'fight-club', title: 'Sàn Đấu Sinh Tử', year: '1999', duration: '2h 19m', country: 'Mỹ', director: 'David Fincher', genre: 'Tâm lý', vote_average: 8.8, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrBpm5aQwV7QGbX12WSJtmmlqsV3RXyp8fnkMhC3e8d2h_cPn8wRLhy33DvPl4N97HVwIYIAzOPJyji8Yiej7d874ioEa0-wqO6e9q_OlNXkwO1ImsxzbLFCMBWMTCXNVkd9d_c30jbwzqfNeJ2q3DWSbPWOe8Q7wX_r2NWNyflgyUacSSzI4W2Wf1psZLt-HtVtvM7HjuQQgOmdnx_R3c9OWGJsVSlAeQogHcH6WLkHRM5Q_1QU9T_Ln2MbXQ', synopsis: 'Một nhân viên văn phòng mất ngủ lập nên câu lạc bộ đấu tay đôi ngầm cùng Tyler Durden.', cast: ['Brad Pitt (Tyler Durden)', 'Edward Norton', 'Helena Bonham Carter'] },
+        { id: 'shawshank', title: 'Nhà Tù Shawshank', year: '1994', duration: '2h 22m', country: 'Mỹ', director: 'Frank Darabont', genre: 'Chính kịch', vote_average: 9.3, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMbFBIyYarUgg8HqiS1gpoYzPBB9QJ9JcCDEkjgPPvwaGFEcbvTuWv-TG7kuRFSzZBAFVwsyen0Qx0YOgYZqwJpLo3JwigXmBkS7B9mI70jxpgBJnLDMuUsNpdi7tFo5cERafYxKvUx6fKt5NXQgp3Q-NtdfEo39vR-I2HihQp-71-aRnC034omiqajng8HNrUKTP7lojqoiodeyJQHKcYYhNaWJNK4JZtlJHMmaADi9cj6N3jgtNEB0', synopsis: 'Chủ ngân hàng Andy Dufresne bị kết án oan và tìm thấy hy vọng tự do qua tình bạn suốt hai thập kỷ.', cast: ['Tim Robbins (Andy Dufresne)', 'Morgan Freeman (Red)', 'Bob Gunton'] },
+        { id: 'inception', title: 'Kẻ Đánh Cắp Giấc Mơ', year: '2010', duration: '2h 28m', country: 'Mỹ', director: 'Christopher Nolan', genre: 'Viễn tưởng', vote_average: 8.8, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCi5BZ6fjkFDzHFPAHNcZdj87RBTGOCJJTAsiF9mK_1VUtP0mF90C8-LxHZFTXEx-enkmczKmInPvHkj3jcC_bWQC3jl6Uuq0doloMtbSzBiC4bJHfKIf_-AhPYt4pgfN7qiRM-uIx3n9z3fz_uVDXbZIEmu35iaQh7Ix82-0xGqCv7CkjuFZhSg5FyYXwHUPilmFDo2PYw2Y4QoRfZHphA-Xb_ecODHDzkPGCmkp2qCcpNVFmIfVSM7k7P', synopsis: 'Dom Cobb dẫn đầu nhóm chuyên gia xâm nhập vào tầng sâu tiềm thức để cấy ghép một ý tưởng mới.', cast: ['Leonardo DiCaprio (Cobb)', 'Cillian Murphy (Fischer)', 'Joseph Gordon-Levitt'] },
+        { id: 'co-hau-gai', title: 'Cô Hầu Gái', year: '2025', duration: '1h 58m', country: 'Mỹ', director: 'Paul Feig', genre: 'Bí ẩn', vote_average: 6.7, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrDFPUa7Kp-2uJvrF_FVel80e4v1edvhERnsX7aseQYy7crU5frTEzLG7-xKGZ_ftQxQnTX5LG-8FH3bR7qCvkYxxkN86L5ysNQru9trleskQnmBUATmTB_ipKzziP6TdsguHhJwONhD1zwZGU77auFa_wZUKx_8vAkcYguObFqXT-z3j8WgS1Xenu-Zh4IsQsBCcOPg5u8aas7U6YbXhLdkQcmSRbvcoPhFDcK4pZK2vwBQuaZ9g8cwGYq1hQ', synopsis: 'Millie nhận làm giúp việc cho gia đình Winchester giàu có và dần phát hiện những bí mật rợn người sau cánh cửa.', cast: ['Sydney Sweeney (Millie)', 'Amanda Seyfried (Nina)', 'Brandon Sklenar'] },
+        { id: 'squid-game-2', title: 'Squid Game: Mùa 2', year: '2024', duration: '7 tập', country: 'Hàn Quốc', director: 'Hwang Dong-hyuk', genre: 'Sinh tồn', vote_average: 8.9, category: 'trending', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCYWWxxhVQdjhs-nNvdR7dUzMX9S02Pkbpi4RaCs90eN7R8zKoHGptqtOcInH_I4JY5F-zGYwm3l1aoBjZnJICl2aiaZ2FQdOJH8WZy1iozKpw_JcBwqcmgn8GqK7RnCeSignbIW3dQrHpCV6OSiHEcdqFyHGUHZo5PUZXZyuY5nOjJ5FByaZvsz8RW_VsOyIoUOX7isY_Jp1vQhS9dJLituu35p2HPJCQwFJBR0KhZrCUT3QPz1mCZbf7hufQ', synopsis: 'Seong Gi-hun quay trở lại đấu trường sinh tử với quyết tâm vạch trần tổ chức bí ẩn đứng sau trò chơi.', cast: ['Lee Jung-jae (456)', 'Lee Byung-hun (Front Man)', 'Wi Ha-joon'] },
+        { id: 'dune-2', title: 'Dune: Hành Tinh Cát 2', year: '2024', duration: '2h 46m', country: 'Mỹ', director: 'Denis Villeneuve', genre: 'Viễn tưởng', vote_average: 8.8, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCiuToZbjSkEjaenvwPnMFjwC8DPzbquFwNaucqnsFv_SLiezFZLRKKD5XVLeg4sRLM0fu4n7O6efCTg9TaUN9VJmK8XlLfEJxZkgypBWF3fOyqr3OLLEl6b8P0Jd5VM2ETUeVDYMNzOH2w2S9EzpdTN_9fTHCEPL-i2Bt1tDzsPDt3ji8rPoElRgxP5dylN47AlWAX2Db8aZP4U8A_dGCSl2a_LpMwacqd1vf9pMkaUQijaSzQMh1N', synopsis: 'Paul Atreides hợp sức cùng Chani và người Fremen trong cuộc chiến báo thù những kẻ đã hủy hoại gia tộc.', cast: ['Timothée Chalamet (Paul)', 'Zendaya (Chani)', 'Rebecca Ferguson'] },
+        { id: 'arcane-2', title: 'Arcane: Mùa 2', year: '2024', duration: '9 tập', country: 'Mỹ · Pháp', director: 'Christian Linke', genre: 'Hoạt hình', vote_average: 9.0, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrA4n8ZRor1lpJfuyUKA5mWT6jhAC4-eh_MqyPUZaIlgyfHi_riqAfFms4d3JvsP9jDeB8nTVzokVlrXvffYkc4mplc4BZq9wRlUP_iT9U0hFVC_KF3XDQnpxVCIxcTZ_XIkQCCeJkiD7ExZ0KV0heydGyQskTwGm_IBswOR4tXs9Z6IZVFIda6oa6D_dZNjEtpw0PqRrIyTFbluLfYDb_jHpQosG3EehCRTzLvDKkmWpLYEbRMu51wftWQ', synopsis: 'Cuộc xung đột giữa Piltover và Zaun leo thang đến đỉnh điểm khi hai chị em Vi và Jinx đối đầu định mệnh.', cast: ['Hailee Steinfeld (Vi)', 'Ella Purnell (Jinx)', 'Katie Leung'] },
+        { id: 'mai', title: 'Mai', year: '2024', duration: '2h 11m', country: 'Việt Nam', director: 'Trấn Thành', genre: 'Tâm lý', vote_average: 8.4, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrADqaQgNtVRsSur1n7M5-F4JF0bn990hNZCO2jVUbZSHDmLUe2Kq0B0sKsSTWjCWDKMIfnFW3SbLB0BEvxb0dvDwZWRoGKL_KIW5KCBOkSxpZ157yERudOtcbGcl8N_P0vjV8WxIBzYJGSwTNl7xnO6PzFNCbayncvVADKdsl0Mzf43zwHi8DY38VF7-CeaWPg2tuuz8Mc2Op6E1l4znl3M58wALqyHu812FeCcMmJDYDyGFVA', synopsis: 'Câu chuyện sâu lắng về cuộc đời người phụ nữ tên Mai và những ngã rẽ tình cảm giữa thành phố nhộn nhịp.', cast: ['Phương Anh Đào (Mai)', 'Tuấn Trần (Sâu)', 'Hồng Đào'] },
+        { id: 'stranger-things', title: 'Stranger Things', year: '2024', duration: '8 tập', country: 'Mỹ', director: 'The Duffer Brothers', genre: 'Kinh dị', vote_average: 8.7, category: 'trending', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrD5N9PpkRsq194Sjf9e_y5TISWABdXjef-u9ssRl993bm0_LX7nzx0UPAqsFOOHQgLL2TPDrp5EPmzYz9MZCX62CVYZ9EdYv9HUzleYdYQQ2oLAR5Fdn3XTXT2qrWWFtsIeP9iu0-Jq7qm_FwOCXUp0uqb0pfygpgs220unZhT7eGEdmm6RLLbs4WgltPKu5m8wNP3AuDxbFvWVw-mKEx1iGhZueLkdBFzsx6pSUt2_NzhQV_54xrG3Pn21Xzly-fXd', synopsis: 'Nhóm bạn ở thị trấn Hawkins tiếp tục đối mặt với thế giới Lộn Ngược đầy bí ẩn và nguy hiểm.', cast: ['Millie Bobby Brown', 'Finn Wolfhard', 'Sadie Sink'] },
+        { id: 'wednesday', title: 'Wednesday', year: '2023', duration: '8 tập', country: 'Mỹ', director: 'Tim Burton', genre: 'Kinh dị', vote_average: 8.1, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrAfaup2nF-N_Rvz1jUA6YrnZov6qi9K8-zrqFCxZhqR_qJDjpT3cP9loyOJTgH65KOKEIhGZb4q1TJYqbmWLCSrptfG7urS8-XwVvcrX9O9QhqDE83P3f0HALcL2lY3wl-F7KrliQ2J2HCjAjVcv107N31aKGyrQR6-xc0XHFMuvpByeLkN04qx1WwHu3yxfZXn8MEhAffnLrhzwmkXlv-OzXyQ7S8hg-kCz-0ZUIwA90GqTEml_hxP_bJm', synopsis: 'Wednesday Addams theo học tại học viện Nevermore và điều tra chuỗi bí ẩn siêu nhiên.', cast: ['Jenna Ortega (Wednesday)', 'Emma Myers (Enid)', 'Catherine Zeta-Jones'] },
+        { id: 'oppenheimer', title: 'Oppenheimer', year: '2023', duration: '3h 00m', country: 'Mỹ', director: 'Christopher Nolan', genre: 'Chính kịch', vote_average: 8.9, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrDU3DGIw-R63aMxn_uoxS0VmTtl8WnSszr2AqmxNmYl0wyrs94KVsWUb5SE4XAJm8cAKf8V4gvsGCUlbRQrWnrHcv41DxS5YpwphcL1WOWA0r29UCd4j1DW4lTrUv1gs-awDRHNhQAk4lUeAnWfi79jDof13QQ_-85RUE7uC2J-peOF4sBxp-K0RMByVp4tjvfoTvVZUiFMhYugQlDQcPnf51HSn4xTDa0veE4A1wFeNkwcnV0FIUewsyQAcG0', synopsis: 'Chân dung nhà vật lý J. Robert Oppenheimer và vai trò của ông trong dự án Manhattan.', cast: ['Cillian Murphy', 'Emily Blunt', 'Robert Downey Jr.'] },
+        { id: 'lat-mat-7', title: 'Lật Mặt 7: Một Điều Ước', year: '2024', duration: '2h 18m', country: 'Việt Nam', director: 'Lý Hải', genre: 'Tâm lý', vote_average: 8.5, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrAefGY8I868lxRUBiem7Rv0YkpX8qiATzx559HdEt8pNytBixfihvTPKImDuErzVAcHpZ7mn3yzriu8yIf9a8F9z_QbHTrV9LIdkszU7rbSmygrul4vu66IatfkZjwg_Fx3GQgmuA6Fxhr9EZKIPOz0IPPqFlPcDGofPnp4SlyoC7jEqpmKfE67pBZTkm2M9ZEZFVZURjXzUAkZBceXnObIzBwvzVJLVxg8Y71o_bgz4KUGqDvC3uz6gb2_', synopsis: 'Câu chuyện gia đình đầy xúc động về tình mẫu tử và sự gắn kết giữa các thế hệ.', cast: ['Thanh Hiền (Bà Hai)', 'Trương Minh Cường', 'Đinh Y Nhung'] },
+        { id: 'dem-trang-sai-gon', title: 'Đêm Trắng Sài Gòn', year: '2024', duration: '2h 04m', country: 'Việt Nam', director: 'Victor Vũ', genre: 'Hành động', vote_average: 8.2, category: 'trending', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrDlHjsmdEM8X9pg_8huoTz-Z8zYMpENSBvowGoacl94zXpr17vXl2ojeWzCyQ9BZ_xY7ykcZZQrdrHXnptvlzXEs2SrQFC0o0gedSJrkrbJJ4Q69jRM2y-Lwm9lS8ycstMiEdNxkz4LK5g_RNYm50TlmszfaEcDwUJwQA3WpxcFYjrO-vxjNldKDCo9-os9aBcFo1IP2YsuM9rlFcHyK4c30X26Z260tagy6jR4PA-KzDWLVT2ySupoh4SYL8J3yNYHWr8', synopsis: 'Cuộc truy đuổi nghẹt thở giữa màn đêm của thanh tra hình sự nhằm lật tẩy đường dây tội phạm ngầm.', cast: ['Quốc Huy', 'Đinh Ngọc Diệp', 'Thuận Nguyễn'] },
+        { id: 'hanh-tinh-cat-do', title: 'Hành Tinh Cát Đỏ', year: '2025', duration: '2h 25m', country: 'Mỹ', director: 'Ridley Scott', genre: 'Viễn tưởng', vote_average: 8.3, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrB0VASYr_HucWPz4gAudUpWY7I-558DK3bNowbZIT76kTVgyA5WQp-LoAIt0lexFY4nYB4Eh-8hX5eE3GuPy84NBxwlsK4Er95A96rpjYo3pCY-7xoFeTk4xZC8IjiGjQR9KWkr1EJr5A90zSPNf6djk9IxNIFPdohi87B-dmdQGNYmFIZAq7ZtZKscmZ1EmjphA4nlAYt6SB3fC9w3ZLOxfiQsKmJ-BNpErJBIOxV9sUTWnEc1YQ2XXs4uOi4vnJDj1g', synopsis: 'Đoàn thám hiểm sao Hỏa đối mặt với bão bụi tử thần và tín hiệu bí ẩn dưới lòng đất đỏ.', cast: ['Pedro Pascal', 'Rebecca Ferguson', 'Oscar Isaac'] },
+        { id: 'mat-ma-thoi-gian', title: 'Mật Mã Thời Gian', year: '2024', duration: '2h 12m', country: 'Anh · Mỹ', director: 'Alex Garland', genre: 'Bí ẩn', vote_average: 8.6, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCreHKa16z6ty9gROtr2Qu7GS5jYSmmsEBptXM49ZuC1hZYIUm0TUpmiCMafPz1BlIuS76v26cuQrOWrP7zKAizpASLOLYbHUex--JBSjfp5ZmomFz9H5h9BJxndXufxSauaF6EuUGO1U92dMQ6uvlyzshEYxtR39aPOSB3j7a-ZZqfAbDnKNqidZx720MtDrPrPHsc_T0Mq6JlTA8vytCQ_iYc7oa9weiE-QX-uBp08SzpsCyNujdHXtzp5lTRKW5e', synopsis: 'Một nhà mật mã học phát hiện thông điệp từ tương lai cảnh báo về vòng lặp thời gian nguy hiểm.', cast: ['Benedict Cumberbatch', 'Tilda Swinton', 'Dev Patel'] },
+        { id: 'anh-trang-rung-sau', title: 'Ánh Trăng Rừng Sâu', year: '2024', duration: '1h 54m', country: 'Hàn Quốc', director: 'Na Hong-jin', genre: 'Kinh dị', vote_average: 7.9, category: 'trending', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCESJLOsdSE_-gcxU87WE6QyS1Q7sUkiOH0q2148KfIZIo6ymqV8USiKPDAHxQTQPwG_cbZahlG4cAvyaQ7Ot-4_NiA5LW3TGaZPY-VdOHiG2HMsbb-Hbt5UZ22acLC4LbuJIiZpAfz-6iIZt-EoII9Ry9LU33HyDfvNU4DPzWV0bRfB-Fi86-Wz13ZKzUsz1-hu_0ZTIiHCOLuPcTiNi_og_3kF6oZaWMRZvRex_0KCq4-1jMsYfv00CkTNWPTs7wLgZWE', synopsis: 'Chuyến dã ngoại giữa rừng thông hóa thành cơn ác mộng khi những lời nguyền cổ xưa thức tỉnh dưới ánh trăng.', cast: ['Kim Go-eun', 'Choi Min-sik', 'Lee Do-hyun'] },
+        { id: 'ban-giao-huong-mua', title: 'Bản Giao Hưởng Mưa', year: '2023', duration: '1h 59m', country: 'Nhật Bản', director: 'Makoto Shinkai', genre: 'Lãng mạn', vote_average: 8.7, category: 'top_rated', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrAprPdDZSVtrqT4ZyyQh4wROR9iDAY7ps474iia1UM56-4yD8TlV7Z9uGX0DTvjYkQsRZQea6bali-kOiQNnsp6ItTke3KzQMuswZCtD5X47hlSUYjFVL4MaGaxgxDZuYaxwjUBqRkKPzgfZyu_OJVdxqNWDiFj4-gryMRBQIpg9z3Wxfnl2-koj-3yhw1qUTstdLpkaerczAwUi6soEFBHXkmWzMkZ4TnA1EPlLPtAPPKdO1y5EcubRiCHrx3GYwC-SVQ', synopsis: 'Hai nghệ sĩ dương cầm tình cờ gặp nhau trong cơn mưa mùa hạ và viết nên bản nhạc chữa lành tâm hồn.', cast: ['Kento Yamazaki', 'Suzu Hirose', 'Ryunosuke Kamiki'] },
+        { id: 'ben-doi-hoang-hon', title: 'Bên Đồi Hoàng Hôn', year: '2024', duration: '2h 06m', country: 'Pháp · Ý', director: 'Luca Guadagnino', genre: 'Lãng mạn', vote_average: 8.1, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrALc9n9oTSJZoYE_rrXsZjy2kVQiPw9dnGYHVVTFD_YsflW7Q4OJcrudKosmrWeUMRNncMgNKZH24O5K5Zt6viP7NEyIc0BScQeyLK80Hk0FKygF7MRJPd2_uk8ta4SDv0PobD8CTIYBJKXY9HZnaMVqS8F6TdqxNSz_xeUqZ5FusmYMTQtacgel4_5y3UhM2xmCTSi-Xph7ymFpW446yVLNxBW2x8LhaVIrME-VTCpT4jWJboHS3jupZDZrfG54nvhXrU', synopsis: 'Mùa hè rực nắng tại vùng quê nước Ý chứng kiến cuộc hội ngộ đầy day dứt sau mười năm xa cách.', cast: ['Timothée Chalamet', 'Léa Seydoux', 'Louis Garrel'] },
+        { id: 'chan-troi-ruc-do', title: 'Chân Trời Rực Đỏ', year: '2025', duration: '2h 16m', country: 'Mỹ', director: 'Joseph Kosinski', genre: 'Hành động', vote_average: 8.4, category: 'trending', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrDETEW0Zv7iZS1PGRKSrWm4m6cwfSiZ4A-DXglLna7um9fq1aOmld-ePAeVz88wvnzzzjS7x5kp7G_zt-yuaf-PArX0VgGJmPupuIUlDiC5V1Zyi1RoasfOlz7p0BehfwdtBI2yKpKWC-4g-1cBNlhInaQGt6ySTVoa2nEaa702t1951cuo0tYyzpPaZFZICCb2Rd22sd2OgLkcQoQT2WfXkuUxKK1br7H7gNKdiDJ3KAxbRI9HdYMcT908Oj-q4ynTyQ', synopsis: 'Phi đội tiêm kích tinh nhuệ thực hiện nhiệm vụ vượt qua hẻm núi rực lửa để giải cứu con tin.', cast: ['Glen Powell', 'Miles Teller', 'Monica Barbaro'] },
+        { id: 'gio-qua-doi-che', title: 'Gió Qua Đồi Chè', year: '2024', duration: '2h 02m', country: 'Việt Nam', director: 'Phan Gia Nhật Linh', genre: 'Chính kịch', vote_average: 8.2, category: 'popular', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCiLn0GE0hagxxHRdeD2nu7ZpMZw1GBAvsZ8OIMexSbkez39J5T11shlbzK4dLTW2BFbCVkyazr7rX5Lk408vpTrNAyFiG7Z-9N7V0bgdyupdWuFAdyQdxed0FNYm00b8dw0xa2SzfPkGnaayGEp46zWYhymj3b0EtU5l9FVMybLkOUVBkapAIC7J_wdLIfgHzHsQY3DXEfpbYZ9gJ7xK0-4AFbe8W9TS__riGgRF_dFZgNZ7HEtev4PU360pnrvGsP', synopsis: 'Hành trình giữ gìn đồi chè gia truyền của ba thế hệ giữa nhịp sống đổi thay nơi cao nguyên Lâm Đồng.', cast: ['NSND Kim Xuân', 'Kaity Nguyễn', 'Liên Bỉnh Phát'] }
+      ];
+
+      // 2. Hàm đọc/ghi localStorage an toàn theo đúng schema dự án
+      function readLS(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function writeLS(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
+
+      // 3. Khởi tạo & chuyển đổi Dark/Light Mode (khóa: theme, class: light-mode trên body)
+      function applyTheme(mode) {
+        const isLight = mode === 'light';
+        document.body.classList.toggle('light-mode', isLight);
+        document.documentElement.setAttribute('data-bs-theme', isLight ? 'light' : 'dark');
+        const icon = document.getElementById('theme-icon');
+        const label = document.getElementById('theme-label');
+        if (icon) icon.textContent = isLight ? 'dark_mode' : 'light_mode';
+        if (label) label.textContent = isLight ? 'Tối' : 'Sáng';
+      }
+
+      let currentTheme = 'dark';
+      try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch (e) {}
+      applyTheme(currentTheme);
+
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          currentTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+          try { localStorage.setItem('theme', currentTheme); } catch (e) {}
+          applyTheme(currentTheme);
+        });
+      }
+
+      // 4. Quản lý phiên đăng nhập (currentUser) & Header Auth
+      const currentUser = readLS('currentUser', null);
+      const username = currentUser && currentUser.username ? currentUser.username : 'guest';
+      const authArea = document.getElementById('header-auth-area');
+
+      if (authArea && currentUser && currentUser.username) {
+        authArea.innerHTML = `
+          <a href="./watchlist.html" class="btn btn-sm d-inline-flex align-items-center gap-1" style="color: var(--text); border: 1px solid var(--border);">
+            <span class="material-symbols-outlined" style="font-size: 16px;">account_circle</span>
+            <span>${currentUser.username}</span>
+          </a>
+          <button id="logout-btn" type="button" class="btn btn-outline-danger btn-sm">Đăng xuất</button>
+        `;
+        document.getElementById('logout-btn').addEventListener('click', () => {
+          try { localStorage.removeItem('currentUser'); } catch (e) {}
+          window.location.reload();
+        });
+      }
+
+      // 5. Quản lý Watchlist theo từng tài khoản: watchlist-${username}
+      const watchlistKey = `watchlist-${username}`;
+      let watchlist = readLS(watchlistKey, [
+        { id: 'squid-game-2', title: 'Squid Game: Mùa 2', poster_path: 'https://lh3.googleusercontent.com/aida/ALJJyrCYWWxxhVQdjhs-nNvdR7dUzMX9S02Pkbpi4RaCs90eN7R8zKoHGptqtOcInH_I4JY5F-zGYwm3l1aoBjZnJICl2aiaZ2FQdOJH8WZy1iozKpw_JcBwqcmgn8GqK7RnCeSignbIW3dQrHpCV6OSiHEcdqFyHGUHZo5PUZXZyuY5nOjJ5FByaZvsz8RW_VsOyIoUOX7isY_Jp1vQhS9dJLituu35p2HPJCQwFJBR0KhZrCUT3QPz1mCZbf7hufQ' }
+      ]);
+
+      function syncWatchlistUI() {
+        const badge = document.getElementById('nav-watchlist-badge');
+        if (badge) badge.textContent = String(watchlist.length);
+
+        const heroSaved = watchlist.some((item) => item.id === 'squid-game-2');
+        const heroIcon = document.getElementById('hero-watchlist-icon');
+        const heroText = document.getElementById('hero-watchlist-text');
+        if (heroIcon) heroIcon.textContent = heroSaved ? 'bookmark_added' : 'bookmark_add';
+        if (heroText) heroText.textContent = heroSaved ? 'Đã trong Watchlist' : 'Thêm vào Watchlist';
+
+        document.querySelectorAll('[data-watchlist-id]').forEach((btn) => {
+          const id = btn.getAttribute('data-watchlist-id');
+          const saved = watchlist.some((item) => item.id === id);
+          btn.classList.toggle('is-saved', saved);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = saved ? 'check' : 'add';
+        });
+      }
+
+      function toggleWatchlist(movie) {
+        const exists = watchlist.some((item) => item.id === movie.id);
+        if (exists) {
+          watchlist = watchlist.filter((item) => item.id !== movie.id);
+        } else {
+          watchlist.push({ id: movie.id, title: movie.title, poster_path: movie.poster_path });
+        }
+        writeLS(watchlistKey, watchlist);
+        syncWatchlistUI();
+      }
+
+      const heroWatchBtn = document.getElementById('hero-watchlist-btn');
+      if (heroWatchBtn) {
+        heroWatchBtn.addEventListener('click', () => toggleWatchlist(FALLBACK_MOVIES[0]));
+      }
+
+      // 6. Gọi Public API (fetch + async/await) hoặc dùng dữ liệu dự phòng
+      async function fetchMovies(endpointType) {
+        if (TMDB_API_KEY !== 'YOUR_KEY') {
+          try {
+            const path = endpointType === 'trending' ? '/trending/movie/week' : `/movie/${endpointType}`;
+            const res = await fetch(`${TMDB_BASE}${path}?api_key=${TMDB_API_KEY}&language=vi-VN`);
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.results) && data.results.length > 0) {
+                return data.results.slice(0, 8).map((m) => ({
+                  id: String(m.id),
+                  title: m.title,
+                  year: (m.release_date || '').slice(0, 4) || '2024',
+                  genre: 'TMDB',
+                  vote_average: Number(m.vote_average || 8.0),
+                  poster_path: m.poster_path ? `https://image.tmdb.org/t/p/w500${m.poster_path}` : 'https://lh3.googleusercontent.com/aida/ALJJyrCiuToZbjSkEjaenvwPnMFjwC8DPzbquFwNaucqnsFv_SLiezFZLRKKD5XVLeg4sRLM0fu4n7O6efCTg9TaUN9VJmK8XlLfEJxZkgypBWF3fOyqr3OLLEl6b8P0Jd5VM2ETUeVDYMNzOH2w2S9EzpdTN_9fTHCEPL-i2Bt1tDzsPDt3ji8rPoElRgxP5dylN47AlWAX2Db8aZP4U8A_dGCSl2a_LpMwacqd1vf9pMkaUQijaSzQMh1N'
+                }));
+              }
+            }
+          } catch (err) {
+            // Fallback sang dữ liệu nội bộ nếu không có mạng/API key
+          }
+        }
+        if (endpointType === 'trending') {
+          return [...FALLBACK_MOVIES].sort((a, b) => (a.category === 'trending' ? -1 : 1));
+        }
+        if (endpointType === 'top_rated') {
+          return [...FALLBACK_MOVIES].sort((a, b) => b.vote_average - a.vote_average);
+        }
+        return FALLBACK_MOVIES;
+      }
+
+      // 7. Render danh sách phim theo danh mục & thể loại
+      const movieGrid = document.getElementById('movie-grid');
+      const countLabel = document.getElementById('movie-count-label');
+      let currentEndpoint = 'popular';
+      let currentGenre = 'all';
+
+      async function loadAndRender(endpointType, genreFilter) {
+        const allMovies = await fetchMovies(endpointType);
+        const movies = genreFilter && genreFilter !== 'all'
+          ? allMovies.filter((m) => m.genre === genreFilter)
+          : allMovies;
+
+        if (countLabel) countLabel.textContent = `${movies.length} bộ phim`;
+        if (!movieGrid) return;
+
+        if (movies.length === 0) {
+          movieGrid.innerHTML = `<div class="col-12"><div class="p-4 rounded-3 border text-center" style="background-color: var(--surface); border-color: var(--border); color: var(--muted);">Chưa có phim thuộc thể loại "${genreFilter}" trong danh mục này.</div></div>`;
+          return;
+        }
+
+        movieGrid.innerHTML = movies.map((movie) => `
+          <div class="col">
+            <article class="ac-movie-card">
+              <div class="ac-poster-wrap">
+                <img src="${movie.poster_path}" alt="${movie.title}" class="ac-poster-img">
+                <button type="button" data-watchlist-id="${movie.id}" class="ac-watchlist-btn" aria-label="Lưu ${movie.title}">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                </button>
+              </div>
+              <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between gap-2">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between small mb-1">
+                    <span class="d-inline-flex align-items-center gap-1 fw-bold font-mono-num">
+                      <span class="material-symbols-outlined text-warning" style="font-variation-settings: 'FILL' 1; font-size: 15px;" aria-hidden="true">star</span>
+                      ${movie.vote_average.toFixed(1)}
+                    </span>
+                    <span class="font-mono-num" style="color: var(--muted);">${movie.year}</span>
+                  </div>
+                  <h3 class="h6 fw-bold mb-1">${movie.title}</h3>
+                  <p class="small mb-0" style="color: var(--muted);">${movie.genre}</p>
+                </div>
+                <div class="d-flex gap-2 mt-2">
+                  <a href="./info.html?id=${encodeURIComponent(movie.id)}" class="btn ac-btn-primary btn-sm flex-grow-1">Xem chi tiết</a>
+                  <button type="button" data-trailer-id="${movie.id}" class="btn btn-sm d-inline-flex align-items-center justify-content-center" aria-label="Xem trailer ${movie.title}" style="color: var(--text); border: 1px solid var(--border);">
+                    <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">movie</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        movieGrid.querySelectorAll('[data-watchlist-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-watchlist-id');
+            const found = movies.find((m) => m.id === id);
+            if (found) toggleWatchlist(found);
+          });
+        });
+
+        movieGrid.querySelectorAll('[data-trailer-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-trailer-id');
+            const found = movies.find((m) => m.id === id);
+            if (found) openTrailerModal(found);
+          });
+        });
+        syncWatchlistUI();
+      }
+
+      document.querySelectorAll('#category-tabs .ac-chip').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#category-tabs .ac-chip').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentEndpoint = tab.getAttribute('data-endpoint') || 'popular';
+          loadAndRender(currentEndpoint, currentGenre);
+        });
+      });
+
+      document.querySelectorAll('#genre-tabs .ac-chip').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#genre-tabs .ac-chip').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          currentGenre = tab.getAttribute('data-genre') || 'all';
+          loadAndRender(currentEndpoint, currentGenre);
+        });
+      });
+
+      // Chuyển hướng tìm kiếm sang search.html?q=...
+      const searchForm = document.getElementById('header-search-form');
+      if (searchForm) {
+        searchForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const q = (document.getElementById('header-search-input').value || '').trim();
+          window.location.href = `./search.html?q=${encodeURIComponent(q)}`;
+        });
+      }
+
+      // Chatbot AI gợi ý phim
+      const chatPanel = document.getElementById('chatbot-panel');
+      const chatToggle = document.getElementById('chatbot-toggle-btn');
+      const chatClose = document.getElementById('chatbot-close-btn');
+      const chatForm = document.getElementById('chatbot-form');
+      const chatMsgs = document.getElementById('chatbot-messages');
+
+      if (chatToggle && chatPanel) {
+        chatToggle.addEventListener('click', () => chatPanel.toggleAttribute('hidden'));
+      }
+      if (chatClose && chatPanel) {
+        chatClose.addEventListener('click', () => chatPanel.setAttribute('hidden', ''));
+      }
+      if (chatForm && chatMsgs) {
+        chatForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('chatbot-input');
+          const txt = (inp.value || '').trim();
+          if (!txt) return;
+          const lower = txt.toLowerCase();
+          let reply = 'Gợi ý cho bạn: Squid Game: Mùa 2 (8.9★) và Arcane: Mùa 2 (9.0★).';
+          if (lower.includes('viễn tưởng') || lower.includes('sci-fi')) reply = 'Bạn hãy xem Dune: Hành Tinh Cát 2 (8.8★) nhé!';
+          else if (lower.includes('kinh dị')) reply = 'Thử ngay Stranger Things (8.7★) hoặc Wednesday (8.1★)!';
+          else if (lower.includes('tâm lý')) reply = 'Gợi ý phim Việt cực hay: Mai (8.4★) và Lật Mặt 7 (8.5★).';
+
+          chatMsgs.innerHTML += `<div class="p-2 rounded text-end" style="background-color: var(--accent); color: #fff;">${txt}</div>`;
+          chatMsgs.innerHTML += `<div class="p-2 rounded" style="background-color: var(--card);">${reply}</div>`;
+          inp.value = '';
+          chatMsgs.scrollTop = chatMsgs.scrollHeight;
+        });
+      }
+
+      // Thanh trượt phim ngang + Nút mũi tên & Phím ArrowLeft / ArrowRight
+      const carouselTrack = document.getElementById('carousel-track');
+      let focusedIndex = 0;
+
+      function updateSpotlight(movie) {
+        if (!movie) return;
+        const poster = document.getElementById('spotlight-poster');
+        const genre = document.getElementById('spotlight-genre');
+        const meta = document.getElementById('spotlight-meta');
+        const rating = document.getElementById('spotlight-rating');
+        const title = document.getElementById('spotlight-title');
+        const director = document.getElementById('spotlight-director');
+        const synopsis = document.getElementById('spotlight-synopsis');
+        const castBox = document.getElementById('spotlight-cast');
+        const watchBtn = document.getElementById('spotlight-watch-btn');
+        const infoBtn = document.getElementById('spotlight-info-btn');
+
+        if (poster) poster.src = movie.poster_path;
+        if (genre) genre.textContent = movie.genre;
+        if (meta) meta.textContent = `${movie.year} · ${movie.duration || '2h 00m'} · ${movie.country || 'Quốc tế'}`;
+        if (rating) rating.textContent = `★ ${movie.vote_average.toFixed(1)}`;
+        if (title) title.textContent = movie.title;
+        if (director) director.textContent = `Đạo diễn: ${movie.director || 'Đang cập nhật'}`;
+        if (synopsis) synopsis.textContent = movie.synopsis || '';
+        if (castBox) {
+          castBox.innerHTML = (movie.cast || []).map((c) => `
+            <span class="px-2.5 py-1 rounded-pill small border" style="background-color: var(--card); border-color: var(--border);">${c}</span>
+          `).join('');
+        }
+        if (watchBtn) watchBtn.href = `./watch.html?id=${encodeURIComponent(movie.id)}`;
+        if (infoBtn) infoBtn.href = `./info.html?id=${encodeURIComponent(movie.id)}`;
+      }
+
+      function updateCarouselFocus(nextIdx) {
+        const cards = carouselTrack ? carouselTrack.querySelectorAll('.ac-movie-card') : [];
+        if (!cards.length) return;
+        focusedIndex = Math.max(0, Math.min(cards.length - 1, nextIdx));
+        cards.forEach((c, idx) => c.classList.toggle('is-focused', idx === focusedIndex));
+        const activeCard = cards[focusedIndex];
+        if (activeCard && activeCard.scrollIntoView) {
+          activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+        updateSpotlight(FALLBACK_MOVIES[focusedIndex]);
+      }
+
+      function renderCarousel() {
+        if (!carouselTrack) return;
+        carouselTrack.innerHTML = FALLBACK_MOVIES.map((m, idx) => `
+          <div class="ac-carousel-item">
+            <article class="ac-movie-card ${idx === 0 ? 'is-focused' : ''}" data-movie-id="${m.id}" data-idx="${idx}" style="cursor: pointer;">
+              <div class="ac-poster-wrap">
+                <img src="${m.poster_path}" alt="${m.title}" class="ac-poster-img">
+                <button type="button" data-watchlist-id="${m.id}" class="ac-watchlist-btn" aria-label="Lưu ${m.title}">
+                  <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                </button>
+              </div>
+              <div class="p-2 d-flex flex-column flex-grow-1 justify-content-between gap-2">
+                <div>
+                  <div class="d-flex align-items-center justify-content-between small mb-1">
+                    <span class="d-inline-flex align-items-center gap-1 fw-bold font-mono-num">
+                      <span class="material-symbols-outlined text-warning" style="font-variation-settings: 'FILL' 1; font-size: 14px;" aria-hidden="true">star</span>
+                      ${m.vote_average.toFixed(1)}
+                    </span>
+                    <span class="font-mono-num" style="color: var(--muted);">${m.year}</span>
+                  </div>
+                  <h3 class="small fw-bold mb-0">${m.title}</h3>
+                </div>
+                <div class="d-flex gap-1">
+                  <a href="./watch.html?id=${encodeURIComponent(m.id)}" class="btn ac-btn-primary btn-sm flex-grow-1">Xem</a>
+                  <a href="./info.html?id=${encodeURIComponent(m.id)}" class="btn btn-sm" aria-label="Thông tin ${m.title}" style="color: var(--text); border: 1px solid var(--border);">
+                    <span class="material-symbols-outlined" style="font-size: 16px;">info</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        `).join('');
+
+        carouselTrack.querySelectorAll('.ac-movie-card').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('a') || e.target.closest('button')) return;
+            updateCarouselFocus(Number(card.getAttribute('data-idx')));
+          });
+        });
+
+        carouselTrack.querySelectorAll('[data-watchlist-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const found = FALLBACK_MOVIES.find((m) => m.id === btn.getAttribute('data-watchlist-id'));
+            if (found) toggleWatchlist(found);
+          });
+        });
+        syncWatchlistUI();
+        updateSpotlight(FALLBACK_MOVIES[0]);
+      }
+
+      function scrollCarousel(dir) {
+        if (!carouselTrack) return;
+        carouselTrack.scrollBy({ left: dir * 420, behavior: 'smooth' });
+        updateCarouselFocus(focusedIndex + dir);
+      }
+
+      ['carousel-prev-btn', 'header-prev-btn'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => scrollCarousel(-1));
+      });
+      ['carousel-next-btn', 'header-next-btn'].forEach((id) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => scrollCarousel(1));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          scrollCarousel(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          scrollCarousel(1);
+        } else if (e.key === 'Enter' && document.activeElement === carouselTrack) {
+          const cards = carouselTrack.querySelectorAll('.ac-movie-card');
+          const active = cards[focusedIndex];
+          if (active) {
+            const watchLink = active.querySelector('a[href*="watch.html"]');
+            if (watchLink) watchLink.click();
+          }
+        }
+      });
+
+      // Trình phát Trailer Modal tương tác
+      let activeSpotlightMovie = FALLBACK_MOVIES[0];
+      const origUpdateSpotlight = updateSpotlight;
+      updateSpotlight = function (movie) {
+        activeSpotlightMovie = movie || FALLBACK_MOVIES[0];
+        origUpdateSpotlight(movie);
+      };
+
+      const trailerModalEl = document.getElementById('trailerModal');
+      const trailerModal = trailerModalEl && window.bootstrap ? new bootstrap.Modal(trailerModalEl) : null;
+      const trailerPlayToggle = document.getElementById('trailerPlayToggle');
+      const trailerPlayIcon = document.getElementById('trailerPlayIcon');
+      const trailerProgressBar = document.getElementById('trailerProgressBar');
+      const trailerTimeLabel = document.getElementById('trailerTimeLabel');
+      const trailerStatusBadge = document.getElementById('trailerStatusBadge');
+      const trailerBackdrop = document.getElementById('trailerBackdrop');
+      let trailerTimer = null;
+      let trailerSec = 0;
+      const TRAILER_TOTAL = 105;
+
+      function formatSec(s) {
+        const m = String(Math.floor(s / 60)).padStart(2, '0');
+        const r = String(s % 60).padStart(2, '0');
+        return `${m}:${r}`;
+      }
+
+      function stopTrailerPlayback() {
+        if (trailerTimer) {
+          clearInterval(trailerTimer);
+          trailerTimer = null;
+        }
+        if (trailerPlayIcon) trailerPlayIcon.textContent = 'play_arrow';
+        if (trailerStatusBadge) trailerStatusBadge.textContent = 'Tạm dừng';
+        if (trailerBackdrop) trailerBackdrop.style.transform = 'scale(1)';
+      }
+
+      function startTrailerPlayback() {
+        stopTrailerPlayback();
+        if (trailerPlayIcon) trailerPlayIcon.textContent = 'pause';
+        if (trailerStatusBadge) trailerStatusBadge.textContent = 'Đang phát';
+        if (trailerBackdrop) trailerBackdrop.style.transform = 'scale(1.08)';
+        trailerTimer = setInterval(() => {
+          trailerSec = trailerSec >= TRAILER_TOTAL ? 0 : trailerSec + 1;
+          const pct = Math.round((trailerSec / TRAILER_TOTAL) * 100);
+          if (trailerProgressBar) trailerProgressBar.style.width = `${pct}%`;
+          if (trailerTimeLabel) trailerTimeLabel.textContent = `${formatSec(trailerSec)} / 01:45`;
+        }, 1000);
+      }
+
+      if (trailerPlayToggle) {
+        trailerPlayToggle.addEventListener('click', () => {
+          if (trailerTimer) stopTrailerPlayback();
+          else startTrailerPlayback();
+        });
+      }
+
+      if (trailerModalEl) {
+        trailerModalEl.addEventListener('hidden.bs.modal', () => {
+          stopTrailerPlayback();
+          trailerSec = 0;
+          if (trailerProgressBar) trailerProgressBar.style.width = '0%';
+          if (trailerTimeLabel) trailerTimeLabel.textContent = '00:00 / 01:45';
+        });
+      }
+
+      function openTrailerModal(movie) {
+        if (!movie) return;
+        const mTitle = document.getElementById('trailerModalTitle');
+        const mMeta = document.getElementById('trailerModalMeta');
+        const mCaption = document.getElementById('trailerCaption');
+        const mCast = document.getElementById('trailerCastLine');
+        const mWatch = document.getElementById('trailerWatchFullBtn');
+
+        if (mTitle) mTitle.textContent = `Trailer: ${movie.title}`;
+        if (mMeta) mMeta.textContent = `${movie.year} · ${movie.duration || '2h 00m'} · ${movie.genre}`;
+        if (trailerBackdrop) trailerBackdrop.src = movie.poster_path;
+        if (mCaption) mCaption.textContent = movie.synopsis || '';
+        if (mCast) mCast.textContent = movie.cast && movie.cast.length ? `Diễn viên: ${movie.cast.slice(0, 2).join(', ')}` : '';
+        if (mWatch) mWatch.href = `./watch.html?id=${encodeURIComponent(movie.id)}`;
+
+        trailerSec = 0;
+        if (trailerProgressBar) trailerProgressBar.style.width = '0%';
+        if (trailerTimeLabel) trailerTimeLabel.textContent = '00:00 / 01:45';
+        if (trailerModal) trailerModal.show();
+        startTrailerPlayback();
+      }
+
+      const heroTrailerBtn = document.getElementById('hero-trailer-btn');
+      if (heroTrailerBtn) {
+        const squid = FALLBACK_MOVIES.find((m) => m.id === 'squid-game-2') || FALLBACK_MOVIES[0];
+        heroTrailerBtn.addEventListener('click', () => openTrailerModal(squid));
+      }
+
+      const spotlightTrailerBtn = document.getElementById('spotlight-trailer-btn');
+      if (spotlightTrailerBtn) {
+        spotlightTrailerBtn.addEventListener('click', () => openTrailerModal(activeSpotlightMovie));
+      }
+
+      renderCarousel();
+      loadAndRender('popular');
+    })();
+  </script>
+
+
+</body></html>
